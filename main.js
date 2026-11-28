@@ -1800,15 +1800,24 @@ const COURSES = [BRS, ITPM, ITAM];
 const STORE_KEY = "ls-progress-v1";
 
 const store = {
-  data: { read: {}, cards: {}, quiz: {}, wrong: {}, exams: {}, sessions: [] },
+  // read: gelesene Kapitel · cards: Leitner-Fach und Fälligkeit · quiz: Antworten je Frage
+  // wrong: Fehlerliste · exams: Prüfungstermine · sessions: Quiz- und Prüfungsverlauf
+  // last: zuletzt gelesenes Kapitel · active: laufende Quiz-/Prüfungsrunde (zum Fortsetzen)
+  data: { read: {}, cards: {}, quiz: {}, wrong: {}, exams: {}, sessions: [], last: null, active: null, savedAt: 0 },
+  ok: true,
   load() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) this.data = Object.assign(this.data, JSON.parse(raw));
-    } catch (e) { /* privates Fenster o. Ä. */ }
+      localStorage.setItem(STORE_KEY + "-test", "1");
+      localStorage.removeItem(STORE_KEY + "-test");
+    } catch (e) { this.ok = false; /* privates Fenster, gesperrte Website-Daten o. Ä. */ }
   },
   save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(this.data)); } catch (e) {}
+    this.data.savedAt = Date.now();
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(this.data)); this.ok = true; }
+    catch (e) { this.ok = false; }
+    if (typeof updateStorageNote === "function") updateStorageNote();
   }
 };
 store.load();
@@ -2013,6 +2022,7 @@ function viewHome() {
       <span class="neon" aria-hidden="true"></span>
     </section>
 
+    ${resumePanel()}
     <section class="block grid">
       <div class="panel stack">
         <p class="label">Gesamtfortschritt</p>
@@ -2057,6 +2067,47 @@ function viewHome() {
         </ol>
       </div>
     </section>`;
+  bindResume();
+}
+
+function activeRound() {
+  const a = store.data.active;
+  if (!a || !a.items || !a.items.length) return null;
+  const items = a.items.map(x => ({ co: course(x.c), i: x.i, order: x.o })).filter(x => x.co && x.co.quiz[x.i]);
+  if (items.length !== a.items.length) { store.data.active = null; store.save(); return null; }
+  return { a, items };
+}
+
+function resumePanel() {
+  const r = activeRound();
+  const l = store.data.last && course(store.data.last.c);
+  const lch = l && l.chapters.find(x => x.id === store.data.last.ch);
+  if (!r && !lch) return "";
+  return `<section class="block grid">
+    ${r ? `<div class="panel panel--lit stack">
+      <p class="label">Laufende ${r.a.practice ? "Quizrunde" : "Probeprüfung"}</p>
+      <p class="heading">Frage ${Math.min(r.a.pos + 1, r.items.length)} von ${r.items.length}${r.a.c && course(r.a.c) ? " · " + esc(course(r.a.c).short) : ""}</p>
+      <div class="btn-row"><button class="btn btn--primary" id="resumeRound">Fortsetzen →</button><button class="btn" id="dropRound">Verwerfen</button></div>
+    </div>` : ""}
+    ${lch ? `<div class="panel stack">
+      <p class="label">Weiterlesen</p>
+      <p class="heading">${esc(lch.title)}</p>
+      <p class="caption">${esc(l.short || l.title)}</p>
+      <div class="btn-row"><a class="btn" href="#/fach/${l.id}/kapitel/${lch.id}">Öffnen →</a></div>
+    </div>` : ""}
+  </section>`;
+}
+
+function bindResume() {
+  const rb = $("#resumeRound"), db = $("#dropRound");
+  if (rb) rb.addEventListener("click", resumeRound);
+  if (db) db.addEventListener("click", () => { store.data.active = null; store.save(); render(); });
+}
+
+function resumeRound() {
+  const r = activeRound();
+  if (!r) return render();
+  runQuiz(r.items, { c: r.a.c ? course(r.a.c) : null, practice: r.a.practice, timeLimit: r.a.timeLimit, resume: r.a });
 }
 
 function viewCourses() {
@@ -2107,6 +2158,8 @@ function viewChapter(id, chId) {
   const ch = c.chapters[i];
   const key = c.id + ":" + ch.id;
   const prev = c.chapters[i - 1], next = c.chapters[i + 1];
+  store.data.last = { c: c.id, ch: ch.id, t: Date.now() };
+  store.save();
   const nq = c.quiz.filter(q => q.ch === ch.id).length;
   const nk = c.cards.filter(k => k.ch === ch.id).length;
 
@@ -2265,11 +2318,17 @@ function viewQuizSetup(id) {
   const c = id ? course(id) : null;
   const chFilter = params.get("kapitel") || "";
   const mode = params.get("modus") || "alle";
-  if (params.get("start")) return runQuiz(shuffle(quizPool(c, chFilter, mode)), { c, practice: true });
+  if (params.get("start")) {
+    // „start“ aus der Adresse nehmen, damit ein Neuladen die laufende Runde nicht überschreibt
+    const q = new URLSearchParams(params); q.delete("start");
+    window.history.replaceState(null, "", "#/quiz" + (c ? "/" + c.id : "") + (q.toString() ? "?" + q : ""));
+    return runQuiz(shuffle(quizPool(c, chFilter, mode)), { c, practice: true });
+  }
 
   app.innerHTML = `${kicker("04", c ? (c.short || c.title) : "Alle Fächer")}
     ${c ? courseTabs(c, "quiz") : `<h1 class="title" style="margin-top:var(--space-3)">Quiz.</h1>`}
     <p class="lede" style="margin-top:var(--space-3)">Sofortiges Feedback mit Erklärung. Falsche Antworten kommen in deine Fehlerliste.</p>
+    ${resumePanel()}
     <div class="setup">
       <div class="field"><label for="cSel">Fach</label>
         <select id="cSel"><option value="">Alle Fächer</option>${COURSES.map(x => `<option value="${x.id}"${c && c.id === x.id ? " selected" : ""}>${esc(x.title)}</option>`).join("")}</select></div>
@@ -2294,6 +2353,7 @@ function viewQuizSetup(id) {
     $("#poolInfo").textContent = n + " passende Fragen.";
     $("#startQuiz").disabled = !n;
   };
+  bindResume();
   $("#cSel").addEventListener("change", () => { location.hash = "#/quiz" + ($("#cSel").value ? "/" + $("#cSel").value : "") + "?modus=" + $("#mSel").value; });
   ["#chSel", "#mSel"].forEach(s => { const el = $(s); if (el) el.addEventListener("change", info); });
   info();
@@ -2335,7 +2395,7 @@ function answerText(q, ans) {
 }
 
 function runQuiz(items, opts) {
-  const { c, practice, timeLimit } = opts;
+  const { c, practice, timeLimit, resume } = opts;
   if (!items.length) {
     app.innerHTML = `<div class="quiz panel stack"><p class="label">Quiz</p><h2 class="title">Keine passenden Fragen.</h2>
       <div class="btn-row"><a class="btn" href="#/quiz${c ? "/" + c.id : ""}">Zurück</a></div></div>`;
@@ -2344,9 +2404,24 @@ function runQuiz(items, opts) {
   let pos = 0, score = 0;
   let answered = null;   // Index (Einfachwahl) oder Array (Mehrfachwahl), gesetzt nach „Prüfen“ bzw. Wahl
   let picked = [];       // Auswahl bei Mehrfachwahl vor dem Prüfen
-  const answers = [];
-  const prepared = items.map(it => Object.assign({}, it, { order: shuffledOptions(it.q) }));
-  const started = Date.now();
+  let answers = [];
+  const prepared = items.map(it => Object.assign({}, it, { q: it.q || it.co.quiz[it.i], order: it.order || shuffledOptions(it.q || it.co.quiz[it.i]) }));
+  let started = Date.now();
+  if (resume) {
+    pos = resume.pos || 0; score = resume.score || 0; answers = resume.answers || [];
+    answered = resume.answered === undefined ? null : resume.answered;
+    picked = resume.picked || [];
+    started = resume.started || started;
+  }
+  // Laufende Runde in localStorage sichern, damit sie ein Neuladen übersteht
+  function persist() {
+    store.data.active = {
+      practice: !!practice, timeLimit: timeLimit || 0, c: c ? c.id : null,
+      items: prepared.map(p => ({ c: p.co.id, i: p.i, o: p.order })),
+      pos, score, answers, answered, picked, started
+    };
+    store.save();
+  }
   let timer = null;
   const letters = "ABCDEFGH";
 
@@ -2356,6 +2431,7 @@ function runQuiz(items, opts) {
 
   function draw() {
     if (pos >= prepared.length) return finish();
+    persist();
     const it = prepared[pos];
     const multi = isMulti(it.q);
     const reveal = answered !== null && practice;
@@ -2442,6 +2518,7 @@ function runQuiz(items, opts) {
       });
     }
     const p = pct(score, prepared.length);
+    store.data.active = null;
     store.data.sessions.push({ t: Date.now(), c: c ? c.id : "alle", n: prepared.length, ok: score, exam: !practice });
     store.save();
     const wrongOnes = prepared.map((it, k) => ({ it, k })).filter(({ it, k }) => !isRight(it.q, answers[k]));
@@ -2500,6 +2577,7 @@ function viewExamSetup(id) {
   app.innerHTML = `${kicker("05", c ? (c.short || c.title) : "Probeprüfung")}
     ${c ? courseTabs(c, "pruefung") : `<h1 class="title" style="margin-top:var(--space-3)">Probeprüfung.</h1>`}
     <p class="lede" style="margin-top:var(--space-3)">Auf Zeit, ohne Feedback zwischendurch. Am Ende siehst du Prozent, Notenschätzung und jeden Fehler mit Erklärung.</p>
+    ${resumePanel()}
     <div class="setup">
       <div class="field"><label for="cSel">Fach</label>
         <select id="cSel"><option value="">Alle Fächer gemischt</option>${COURSES.map(x => `<option value="${x.id}"${c && c.id === x.id ? " selected" : ""}>${esc(x.title)}</option>`).join("")}</select></div>
@@ -2513,7 +2591,8 @@ function viewExamSetup(id) {
       <tr><th>ab</th><td>95 %</td><td>90 %</td><td>85 %</td><td>80 %</td><td>75 %</td><td>70 %</td><td>65 %</td><td>50 %</td></tr></table></div>
       <p class="caption">Übliche Prozent-Notenskala. Der echte Schlüssel deiner Prüfung kann abweichen.</p>
     </div>
-    ${history(c)}`;
+    ${examHistory(c)}`;
+  bindResume();
   $("#cSel").addEventListener("change", () => { location.hash = "#/pruefung" + ($("#cSel").value ? "/" + $("#cSel").value : ""); });
   $("#startExam").addEventListener("click", () => {
     const n = Math.max(1, +$("#nSel").value || 30);
@@ -2524,7 +2603,7 @@ function viewExamSetup(id) {
   });
 }
 
-function history(c) {
+function examHistory(c) {
   const list = store.data.sessions.filter(s => s.exam && (!c || s.c === c.id)).slice(-8).reverse();
   if (!list.length) return "";
   return `<section class="block"><p class="label">Letzte Probeprüfungen</p>
@@ -2670,4 +2749,12 @@ function viewSearch(_, params) {
   });
 })();
 
+function updateStorageNote() {
+  const el = $("#storageNote");
+  if (!el) return;
+  if (!store.ok) { el.innerHTML = '<span class="ember">Speichern nicht möglich</span> (privates Fenster oder gesperrte Website-Daten). Sichere deinen Fortschritt über „Fortschritt sichern“.'; return; }
+  const t = store.data.savedAt ? new Date(store.data.savedAt).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+  el.textContent = "Fortschritt wird automatisch in diesem Browser gespeichert (localStorage)" + (t ? " · zuletzt " + t + "." : ".");
+}
+updateStorageNote();
 render();
