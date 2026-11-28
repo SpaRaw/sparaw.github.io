@@ -1385,7 +1385,412 @@ Hybrid ist sinnvoll, wenn agile Entwicklung mit festen Budgetgrenzen, Release-Ga
   ]
 };
 
-const COURSES = [BRS, ITPM];
+/* ---------------------------------------------------------------------
+   FACH 3 · IT-Architekturmanagement
+   Quelle: IU-Studienskript IAMG01, Folien (M. Aigner), Lernkontrollfragen
+   --------------------------------------------------------------------- */
+const ITAM = {
+  id: "itam",
+  title: "IT-Architekturmanagement",
+  short: "ITAM",
+  intro: "Sechs Lektionen: Grundlagen und Begriffe, Anwendungsportfoliomanagement, Architektur-Governance, Modellierung, Frameworks (TOGAF), Referenzmodelle und Musterkataloge. Die Lernkontrollfragen sind Mehrfachauswahl mit a/b/c: Es können eine, zwei oder alle drei Antworten stimmen. Achte auf Signalwörter wie „immer“, „nur“, „ausschließlich“: sie machen eine Aussage fast immer falsch.",
+  chapters: [
+    {
+      id: "begriffe",
+      title: "Grundlagen und Begriffe: Architektur und EAM",
+      html: `
+<p class="lede">IT-Architekturmanagement (EAM, Enterprise Architecture Management) richtet die gesamte IT-Landschaft eines Unternehmens dauerhaft an seinen Geschäftszielen aus.</p>
+<h3>Der Begriff IT-Architektur wird verwendet für …</h3>
+<ul>
+<li>die <strong>Aktivitäten</strong>, in denen entschieden wird, wie ein System strukturiert und aufgebaut ist,</li>
+<li>die <strong>Menge der Ergebnisse</strong>, für die ein IT-Architekt verantwortlich ist (die Struktur selbst und ihre Dokumentation),</li>
+<li>das <strong>Berufsfeld</strong> der IT-Architekten,</li>
+<li>und allgemein die Struktur eines Systems aus Komponenten, ihren Beziehungen und Prinzipien.</li>
+</ul>
+<div class="box box--exam"><p>Lernkontrollfrage 1.1: alle drei Verwendungen (Aktivitäten, Ergebnisse, Berufsfeld) sind richtig.</p></div>
+<h3>Architekturebenen</h3>
+<table>
+<tr><th>Ebene</th><th>Fokus</th><th>Wer</th></tr>
+<tr><td><strong>Facharchitektur</strong> (Geschäftsarchitektur)</td><td>Geschäftsprozesse, fachliche Funktionen, Geschäftsobjekte; unabhängig von Technik</td><td>Fachbereiche, Business-Architekten</td></tr>
+<tr><td><strong>Softwarearchitektur</strong></td><td>Aufbau <strong>eines</strong> Systems: Komponenten, Schnittstellen, Technologien</td><td>Software-/Projektarchitekt</td></tr>
+<tr><td><strong>IT-Unternehmensarchitektur</strong> (EA)</td><td><strong>Gesamtheit</strong> aller Anwendungen, Daten, Infrastruktur und ihr Zusammenspiel im Unternehmen</td><td>IT-Unternehmensarchitekt</td></tr>
+</table>
+<h3>EAM als Managementfunktion</h3>
+<p>EAM ist eine <strong>Managementfunktion</strong>. Sie zielt darauf ab, die IT-Infrastruktur möglichst passgenau am Geschäftsmodell auszurichten. Ihre Aufgaben: die Unternehmensarchitektur <strong>gestalten, dokumentieren, analysieren, planen und durchsetzen</strong>.</p>
+<h3>Geschäftsstrategie, IT-Strategie, EAM</h3>
+<ul>
+<li>Die <strong>IT-Strategie wird aus der Geschäftsstrategie abgeleitet</strong>.</li>
+<li>Die IT-Strategie <strong>gibt den Rahmen</strong> für EAM vor, nicht umgekehrt.</li>
+<li>EAM überführt den <strong>IST-Zustand</strong> der IT-Landschaft schrittweise in den <strong>SOLL-Zustand</strong>.</li>
+<li>Der IT-Unternehmensarchitekt berichtet idealerweise <strong>direkt an den CIO</strong>.</li>
+</ul>
+<div class="box box--trap"><p>„EAM liefert die Vorgaben für die IT-Strategie“ ist <strong>falsch</strong>. Die Richtung ist: Geschäftsstrategie → IT-Strategie → EAM. (Lernkontrollfrage 1.2)</p></div>
+<h3>Ziele des EAM</h3>
+<table>
+<tr><th>Ziel</th><th>Inhalt</th></tr>
+<tr><td><strong>Business-IT-Alignment</strong></td><td>effiziente Geschäftsprozesse, passende Organisation, passende Software</td></tr>
+<tr><td><strong>Kostenmanagement</strong></td><td>IT-Kosten transparent machen und senken (Redundanzen abbauen)</td></tr>
+<tr><td><strong>Sourcing</strong></td><td>entscheiden, in welchem Maß externe Dienstleister einbezogen werden und welche Systeme selbst erstellt oder beschafft werden; auch, wer Infrastrukturdienste erbringt</td></tr>
+<tr><td><strong>Time-to-Market</strong></td><td>neue Produkte schneller durch eine flexible IT-Landschaft</td></tr>
+<tr><td><strong>Kundenzufriedenheit</strong></td><td>Zufriedenheit der <strong>Fachbereiche</strong> als Kunden der IT</td></tr>
+<tr><td><strong>Heterogenität reduzieren</strong></td><td>weniger Technologien und Systeme, Standardisierung</td></tr>
+<tr><td><strong>Merger-Management</strong></td><td>IT-Landschaften bei Fusionen zusammenführen</td></tr>
+<tr><td><strong>Compliance, Sicherheit, Risikomanagement</strong></td><td>zum Teil <strong>gesetzlich vorgegeben</strong> (BDSG/DSGVO, Basel II, SOX, HGB, KonTraG) und von der IT sorgfältig umzusetzen</td></tr>
+</table>
+<h3>Prozesskategorien des EAM</h3>
+<table>
+<tr><th>Kategorie</th><th>Prozesse</th></tr>
+<tr><td><strong>Organisation und Richtlinien</strong></td><td>IT-Governance, Standardisierung</td></tr>
+<tr><td><strong>Planung</strong></td><td>IT-Strategie, Capabilities, Portfoliomanagement</td></tr>
+<tr><td><strong>Umsetzung</strong></td><td>Architektur-Governance, Service-Governance</td></tr>
+<tr><td><strong>Unterstützung</strong></td><td>Modellierung, Audit (intern oder extern); Querschnittsaktivitäten, die <strong>begleitend</strong> zu allen anderen Aktivitäten laufen</td></tr>
+</table>
+<div class="box box--trap"><p>Modellierung ist eine <strong>Unterstützungs</strong>aktivität, <strong>keine</strong> Kernaktivität. Audits erfolgen intern <strong>oder</strong> extern, nicht „immer extern“. (Lernkontrollfrage 1.5: nur b richtig)</p></div>
+`
+    },
+    {
+      id: "portfolio",
+      title: "IT-Anwendungsportfoliomanagement",
+      html: `
+<p class="lede">Portfoliomanagement erfasst alle Anwendungen, bewertet sie und plant daraus die künftige Anwendungslandschaft. Es ist ein Kreislauf.</p>
+<h3>Der Zyklus</h3>
+<ol>
+<li><strong>Anwendungshandbuch</strong> erstellen und pflegen (IST-Portfolio)</li>
+<li><strong>Portfolioanalyse</strong> (Bewertung)</li>
+<li><strong>Bebauungsplanung</strong> (SOLL und Maßnahmen)</li>
+<li><strong>Umsetzung</strong>, danach Handbuch aktualisieren → wieder von vorn</li>
+</ol>
+<h3>Anwendungshandbuch</h3>
+<ul>
+<li>Verzeichnis <strong>aller</strong> Anwendungen mit eindeutiger ID.</li>
+<li>Inhalt: Metadaten (Name, Version, Hersteller), Funktion, Verantwortliche (fachlich, technisch), Schnittstellen, Kosten, Nutzer.</li>
+<li><strong>Als Minimalversion beginnen</strong> und erst bei konkretem Bedarf um weitere Eigenschaften erweitern.</li>
+<li>Daten müssen <strong>aktuell</strong> sein, sonst ist das Handbuch wertlos.</li>
+</ul>
+<div class="box box--trap"><p>„Möglichst alle Daten erfassen, damit später alles verfügbar ist“ und „müssen nicht immer aktuell sein“ sind beide <strong>falsch</strong>. Richtig: klein starten, aktuell halten. (Lernkontrollfrage 2.1)</p></div>
+<h3>Portfolioanalyse</h3>
+<p>Erfolgt auf Basis des im Anwendungshandbuch dokumentierten <strong>IST-Portfolios</strong>, liefert Informationen für die Bebauungsplanung und bildet die <strong>Grundlage für Investitionsentscheidungen</strong>. (Sie ist nicht die Grundlage für das Handbuch, die Reihenfolge ist umgekehrt.)</p>
+<h3>Technik 1: Portfolio nach Ward/Griffiths/Peppard</h3>
+<p>Übertragung der <strong>BCG-Matrix</strong> (Marktanteil-Marktwachstum) auf Anwendungen. Achsen: <strong>aktueller</strong> Beitrag zur Zielerreichung und <strong>künftiger</strong> (mittelfristiger) Beitrag.</p>
+<table>
+<tr><th>BCG (Produkte)</th><th>Bedeutung</th></tr>
+<tr><td>Question Mark</td><td>hohes Wachstum, geringer Marktanteil</td></tr>
+<tr><td>Star</td><td>hohes Wachstum, hoher Marktanteil</td></tr>
+<tr><td>Cash Cow</td><td><strong>hoher Marktanteil, niedriges Wachstum</strong></td></tr>
+<tr><td>Poor Dog</td><td>niedriges Wachstum, geringer Marktanteil</td></tr>
+</table>
+<p class="caption">Idealer Verlauf: Question Mark → Star → Cash Cow. Hohes Wachstum allein macht noch keinen Star, es braucht auch hohen Marktanteil.</p>
+<table>
+<tr><th>Anwendungskategorie</th><th>Merkmal</th><th>Handlungsempfehlung</th></tr>
+<tr><td><strong>High Potential</strong></td><td>experimentell, künftig evtl. wichtig</td><td>erproben, nur so weit nötig integrieren, Kosten im Blick, bei Risiko aussortieren</td></tr>
+<tr><td><strong>Strategisch</strong></td><td>neue, zukunftsträchtige Produkte, bereits in Wertschöpfung</td><td>schnell anpassbar halten, vertikal integrieren</td></tr>
+<tr><td><strong>Kernprozesse</strong></td><td>„Arbeitstiere“, Rückgrat der Wertschöpfung</td><td>hohe Qualität und Zuverlässigkeit, aktives Kostenmanagement, Änderungen nur bei Wettbewerbsrisiko</td></tr>
+<tr><td><strong>Unterstützungsprozesse</strong></td><td>nicht direkt wertschöpfend (z. B. Personal)</td><td>so wenig Aufwand wie möglich, Kandidaten für Zukauf oder Auslagerung</td></tr>
+</table>
+<h3>Technik 2: Metriken und Dashboards</h3>
+<p>Verdichtete Kennzahlen werden grafisch dargestellt (z. B. Ampeln). Grundlage ist die <strong>kontinuierliche Messung</strong> bestimmter Werte und <strong>definierte Grenzwerte</strong>. Beispiel-Regel: Standardkonformität (Anteil der Anwendungen, die die Technologie-Standards einhalten).</p>
+<h3>Technik 3 und 4: Portfolioansichten und Capabilities</h3>
+<ul>
+<li><strong>Portfolioansichten</strong> (nach Kleiner): Anwendungen in zweidimensionalen Diagrammen nach frei gewählten Kriterien (z. B. fachlicher Nutzen vs. technischer Zustand, Kosten als Kreisgröße).</li>
+<li><strong>Capabilities</strong> (Fähigkeiten): Was muss das Unternehmen können? Abgleich der Anwendungen mit den benötigten Fähigkeiten zeigt Überinvestitionen in nicht-strategische Bereiche und noch nicht unterstützte Capabilities.</li>
+</ul>
+<h3>Bebauungsplanung (strategische IT-Planung)</h3>
+<p>Legt den <strong>SOLL-Zustand</strong> der Anwendungslandschaft fest und plant die Maßnahmen dorthin. Ergebnis ist der <strong>Bebauungsplan</strong>. Sie basiert u. a. auf dem Anwendungshandbuch und berücksichtigt auch fachliche Trends und Marktentwicklungen.</p>
+<ol>
+<li><strong>Scoping</strong>: Umfang und Ziele festlegen</li>
+<li><strong>Analyse</strong> des IST</li>
+<li><strong>Design</strong> der Ziel-Landschaft (pro Cluster drei Ergebnistypen, z. B. Anwendung bleibt, wird abgelöst, wird neu eingeführt)</li>
+<li><strong>Abstimmung</strong> mit den Beteiligten</li>
+<li><strong>Umsetzungsplanung</strong> (Plan Implementation)</li>
+</ol>
+`
+    },
+    {
+      id: "governance",
+      title: "Architektur-Governance: Gremien, Richtlinien, Projektbegleitung",
+      html: `
+<p class="lede">Governance legt fest, wer was entscheidet und wie Architekturvorgaben durchgesetzt werden.</p>
+<h3>Governance-Hierarchie</h3>
+<p><strong>Corporate Governance</strong> → <strong>Technology Governance</strong> → <strong>IT-Governance</strong> → <strong>Architektur-Governance</strong>. Jede Ebene konkretisiert die darüberliegende.</p>
+<ul>
+<li><strong>Aufbauorganisation</strong>: Strukturen, Rollen, Gremien (wer).</li>
+<li><strong>Ablauforganisation</strong>: Prozesse und Abläufe (wie).</li>
+</ul>
+<h3>Rollen und Gremien</h3>
+<table>
+<tr><th>Gremium</th><th>Aufgaben</th><th>Zusammensetzung</th></tr>
+<tr><td><strong>IT-Komitee</strong></td><td>Steuerungsgremium: <strong>beschließt IT-Strategie und IT-Investitionsplanung</strong>, entscheidet fachliche Anforderungen und Budget; <strong>berichtet an den Gesamtvorstand</strong> bzw. dessen Vorsitzenden</td><td>Vorsitz IT-Leiter (CIO) oder Vorstand; Mitglieder aus Fachbereichen <strong>und</strong> Zentralfunktionen</td></tr>
+<tr><td><strong>IT-Architekturboard</strong></td><td><strong>entscheidet über Änderungen der IT-Unternehmensarchitektur</strong> und technische Standards, <strong>überwacht die Umsetzung der IT-Strategie</strong>, hat Vorschlagsrecht zur Strategie</td><td>Vorsitz IT-Leiter <strong>oder</strong> Chefarchitekt</td></tr>
+<tr><td><strong>Architekturgruppe</strong></td><td><strong>Stabsstelle</strong> (berät, gibt keine Weisungen): erarbeitet Vorschläge, Richtlinien, begleitet Projekte</td><td>IT-Unternehmensarchitekten</td></tr>
+<tr><td><strong>IT-Linieneinheiten</strong></td><td>Betrieb und Entwicklung; haben Vorschlagsrecht</td><td>–</td></tr>
+</table>
+<h3>Wer entscheidet, wer schlägt vor?</h3>
+<table>
+<tr><th>Thema</th><th>entscheidet</th><th>schlägt vor</th></tr>
+<tr><td>IT-Strategie</td><td>IT-Komitee</td><td>Architekturboard, Architekturgruppe</td></tr>
+<tr><td>Portfolio: fachliche Anforderungen, Budget</td><td>IT-Komitee</td><td>Architekturgruppe, Linieneinheiten</td></tr>
+<tr><td>IT-Architektur, technische Themen</td><td>Architekturboard</td><td>Architekturgruppe, Linieneinheiten</td></tr>
+<tr><td>Standards und Richtlinien</td><td>Architekturboard</td><td>Architekturgruppe</td></tr>
+</table>
+<div class="box box--trap"><p>„IT-Komitee nur aus IT-Vertretern“: falsch, auch Fachbereiche. „Architekturboard wird immer vom Chefarchitekten geleitet“: falsch, auch der IT-Leiter kann den Vorsitz haben. (Lernkontrollfragen 3.1 und 3.2)</p></div>
+<h3>Lebenszyklus von Richtlinien</h3>
+<p><strong>Bedarf erkennen → Richtlinie entwerfen → abstimmen → kommunizieren → durchsetzen → aktualisieren → abschaffen</strong>.</p>
+<ul>
+<li>Beim Entwurf: <strong>nutzerorientiert</strong> und <strong>ergebnisorientiert</strong> formulieren, also das <strong>WAS</strong> vorgeben, nicht das WIE.</li>
+<li>Den Input relevanter Stakeholder aufnehmen: Erfolg hängt maßgeblich von <strong>breiter Akzeptanz</strong> ab.</li>
+<li><strong>Formelle Verabschiedung</strong> durch ein Leitungsgremium gibt die Legitimation zur Durchsetzung.</li>
+<li>Bestehende Richtlinien <strong>periodisch überprüfen</strong> und anpassen oder abschaffen.</li>
+</ul>
+<h3>Projektbegleitung</h3>
+<table>
+<tr><th>Termin</th><th>Inhalt</th></tr>
+<tr><td><strong>Architektur-Kick-off</strong></td><td>bei Projektstart zwischen Unternehmensarchitekt und Projektarchitekt; Ziel: <strong>Kooperationsbereitschaft</strong> herstellen (beratende Rolle statt „Wachhund“), kritische Punkte, relevante Schnittstellen und Richtlinien benennen; Ergebnis: <strong>Protokoll</strong></td></tr>
+<tr><td><strong>Architektur-Jour-fixe</strong></td><td>regelmäßig: Aufgabenliste weiterführen, Risiken, Schnittstellen und Richtlinien aktualisieren, <strong>Ergebnisse und Verbesserungsvorschläge</strong> besprechen, <strong>allgemeiner Austausch</strong> über Änderungen im Umfeld und die <strong>Managementunterstützung</strong> gegenüber dem Projekt</td></tr>
+<tr><td><strong>Retrospektive</strong></td><td>am Ende: Konflikte, Erfolge, offene Punkte, Lehren</td></tr>
+</table>
+<p><strong>Abhängigkeiten zu anderen Systemen</strong> gelten als <strong>Risikofaktoren</strong>: sie können sich im Projektverlauf ändern (z. B. wenn andere Projekte Schnittstellen ändern) und werden von der Architekturgruppe kontinuierlich thematisiert. Für Abweichungen vom Bebauungsplan oder von Standards braucht es festgelegte <strong>Eskalationswege</strong>.</p>
+`
+    },
+    {
+      id: "modellierung",
+      title: "Modellierung von IT-Unternehmensarchitekturen",
+      html: `
+<p class="lede">Modelle veranschaulichen und unterstützen die Kommunikation. Sie sind Mittel zum Zweck, nicht das Ziel des Architekturmanagements.</p>
+<h3>Grundsätze</h3>
+<ul>
+<li>Modellierung ist eine <strong>unterstützende Aktivität</strong>; ein Modell allein ist noch kein Architekturmanagement.</li>
+<li>Modelle erst erstellen, <strong>wenn klar ist, welchen Zweck sie erfüllen</strong>: Wer nutzt es? Welche Frage beantwortet es? Wer pflegt es danach?</li>
+<li>Modelle dienen der Veranschaulichung <strong>und</strong> der Kommunikation.</li>
+<li>Zielgruppen: <strong>Top-Management</strong> (strategisch, verdichtet), <strong>Fachbereiche</strong>, <strong>IT</strong> (operativ, detailliert).</li>
+</ul>
+<h3>Zachman-Framework</h3>
+<p>Eine <strong>Ontologie</strong> bzw. ein Klassifikationsschema (Meta-Modell) für Architekturbeschreibungen, <strong>keine Methode</strong> (es sagt nicht, wie man vorgeht).</p>
+<table>
+<tr><th>Zeilen (Perspektiven)</th><th>Spalten (Fragen)</th></tr>
+<tr><td>Scope (Kontext) · Enterprise (Geschäft) · System (logisch) · Technology (physisch) · Components (Detail) · Functioning (laufendes Unternehmen)</td><td>Data / <strong>What</strong> · Function / <strong>How</strong> · Network / <strong>Where</strong> · People / <strong>Who</strong> · Time / <strong>When</strong> · Motivation / <strong>Why</strong></td></tr>
+</table>
+<h3>Darstellungsformen</h3>
+<table>
+<tr><th>Darstellung</th><th>Zeigt</th><th>Merkmal</th></tr>
+<tr><td><strong>Prozesslandkarte</strong></td><td>Steuerungs-, Kern- und Unterstützungsprozesse</td><td><strong>sehr hohe Abstraktion</strong>; Prozesssymbol (Pfeil) ist <strong>nicht standardisiert</strong>; keine Anwendungen</td></tr>
+<tr><td><strong>Prozessunterstützungskarte</strong></td><td>Prozesse × Organisationseinheiten, in den Zellen die unterstützenden Anwendungen</td><td>Variante mit Teilprozessen; zeigt <strong>Heterogenität</strong> und Lücken</td></tr>
+<tr><td><strong>Geschäftsprozessmodelle</strong></td><td>Abläufe im Detail</td><td>eEPK, BPMN</td></tr>
+<tr><td><strong>Clusterkarte</strong></td><td>Zugehörigkeit von Anwendungen zu <strong>logischen Einheiten</strong> (Standorte, Abteilungen, Domänen)</td><td>kein Standard; Clusterkriterium frei wählbar</td></tr>
+<tr><td><strong>Geschäftsobjektmodell</strong></td><td>fachliche Objekte und ihre Beziehungen</td><td>UML-Klassendiagramm, ER-Modell</td></tr>
+<tr><td><strong>Intervallkarte</strong></td><td>Lebenszyklen und <strong>Dauer</strong> (z. B. von Änderungsprojekten, Einsatzzeiträumen)</td><td>Zeitachse</td></tr>
+<tr><td><strong>Blueprint-Grafik</strong></td><td>erlaubte Technologien pro Kategorie</td><td>grün = Standard, gelb = auslaufend/Ausnahme, rot = nicht erlaubt; veranschaulicht Entscheidungen</td></tr>
+<tr><td><strong>Standardkonformitätsübersicht</strong></td><td>wie weit Anwendungen den Standards entsprechen</td><td>Clusterkarte mit eingefärbten Elementen (IST), <strong>wie</strong> die Blueprint-Grafik; veranschaulicht Entscheidungen; aber <strong>nicht</strong> dasselbe wie die Blueprint-Grafik</td></tr>
+<tr><td><strong>Informationsflussgrafik</strong></td><td>Datenflüsse und Schnittstellen zwischen Anwendungen</td><td>Kästen und Pfeile</td></tr>
+<tr><td><strong>Bebauungsplan-Grafik</strong></td><td>IST und SOLL der Landschaft</td><td>grün = bleibt Standard, rot = wird geändert/abgelöst, gelb = geplant/neu</td></tr>
+<tr><td>Komponenten-, Sequenzdiagramm, Datenschema</td><td>Software-Ebene</td><td>UML, Datenbankmodelle</td></tr>
+</table>
+<div class="box box--trap"><p>Die Prozesslandkarte zeigt <strong>nicht</strong>, welche Anwendungen welche Prozesse unterstützen (das macht die Prozessunterstützungskarte). Clusterkarten clustern <strong>nicht immer</strong> nach Standort. (Lernkontrollfragen 4.2 und 4.4)</p></div>
+`
+    },
+    {
+      id: "togaf",
+      title: "Frameworks am Beispiel von TOGAF",
+      html: `
+<p class="lede">Frameworks sammeln Best Practices. Man nutzt sie als Vorlage oder Checkliste und passt sie an das eigene Unternehmen an.</p>
+<h3>Was Frameworks sind</h3>
+<ul>
+<li>dokumentieren <strong>Best Practices</strong> zur Einführung, Gestaltung und Überwachung von IT-Architekturen,</li>
+<li>dienen als <strong>Vorlage</strong> für unternehmensspezifische Vorgehen, <strong>nicht</strong> als vollständig umzusetzende Vorgabe,</li>
+<li>enthalten <strong>Vorgehensmodelle</strong> (WIE wird Architekturmanagement betrieben?) und <strong>Strukturierungshilfen</strong> (WAS: Unterteilung der Architektur in handhabbare Einheiten),</li>
+<li>sind meist <strong>domänenspezifisch</strong>, keine Universallösung, und enthalten nie alles, was ein Unternehmen braucht,</li>
+<li>sind selbst Modelle.</li>
+</ul>
+<h3>Kategorien</h3>
+<table>
+<tr><th>Kategorie</th><th>Beispiele</th></tr>
+<tr><td>Regierung / Behörden</td><td>FEAF, TEAF, QGEAF (dienen auch anderen als Vorlage)</td></tr>
+<tr><td>Management</td><td>ARIS, TOGAF, Zachman</td></tr>
+<tr><td>Militär</td><td>NAF (NATO), DoDAF (US-Verteidigung)</td></tr>
+<tr><td>Fertigung</td><td>CIMOSA, GIM</td></tr>
+<tr><td>Technologisch</td><td>RM-ODP, HIF</td></tr>
+<tr><td>Interoperabilität</td><td>EIF, SAGA</td></tr>
+<tr><td>Ergänzend</td><td>EAMMF, ISO/IEC 42010</td></tr>
+</table>
+<div class="box box--trap"><p>„Es gibt weltweit nur 7 relevante Frameworks“: falsch. „Behörden-Frameworks gelten nur in diesem Kontext“: falsch. Richtig ist nur, dass man sie in Kategorien einteilen kann. (Lernkontrollfrage 5.3)</p></div>
+<h3>TOGAF</h3>
+<ul>
+<li><strong>The Open Group Architecture Framework</strong>, seit <strong>1995</strong> von The Open Group, basiert auf <strong>TAFIM</strong> (US-Verteidigungsministerium), Version 9.2; Marktführer; enthält keine konkreten Vorlagen.</li>
+<li><strong>Sieben Teile</strong>: Einführung, <strong>ADM</strong>, ADM-Richtlinien und Techniken, Content Framework, Enterprise Continuum und Werkzeuge, Referenzmodelle, Architecture Capability Framework.</li>
+</ul>
+<h3>Architekturebenen in TOGAF</h3>
+<p><strong>Geschäftsarchitektur</strong> → <strong>Informationssystemarchitektur</strong> (Daten- und Anwendungsarchitektur) → <strong>Technologiearchitektur</strong> (Infrastruktur). Die Ebenen bauen <strong>aufeinander auf</strong>: jede stellt Anforderungen an die darunterliegende (z. B. Datenarchitektur an die Infrastruktur).</p>
+<h3>ADM: Architecture Development Method</h3>
+<table>
+<tr><th>Phase</th><th>Inhalt</th></tr>
+<tr><td><strong>Preliminary</strong></td><td>Vorbereitung: Rahmen, Prinzipien, Organisation</td></tr>
+<tr><td><strong>A</strong> Architecture Vision</td><td>Vision, Stakeholder, Scope, Freigabe</td></tr>
+<tr><td><strong>B</strong> Business Architecture</td><td>Geschäftsarchitektur</td></tr>
+<tr><td><strong>C</strong> Information Systems Architecture</td><td>Daten- und Anwendungsarchitektur</td></tr>
+<tr><td><strong>D</strong> Technology Architecture</td><td>Technologiearchitektur</td></tr>
+<tr><td><strong>E</strong> Opportunities &amp; Solutions</td><td>Lösungsoptionen, Arbeitspakete</td></tr>
+<tr><td><strong>F</strong> Migration Planning</td><td>Migrationsplan</td></tr>
+<tr><td><strong>G</strong> Implementation Governance</td><td>Umsetzung überwachen</td></tr>
+<tr><td><strong>H</strong> Architecture Change Management</td><td>Änderungen steuern, neuen Zyklus anstoßen</td></tr>
+<tr><td><em>Mitte</em></td><td><strong>Requirements Management</strong>: zentral, mit allen Phasen verbunden</td></tr>
+</table>
+<div class="box box--exam"><p>Das <strong>Architekturzielbild</strong> entsteht in den Phasen <strong>B, C und D</strong>, separat pro Ebene, beginnend mit der Geschäftsarchitektur, mit einem in TOGAF beschriebenen Vorgehen, das je Ebene durchlaufen wird. (Lernkontrollfrage 5.5: a, b, c richtig)</p></div>
+`
+    },
+    {
+      id: "referenz",
+      title: "Referenzmodelle und Musterkataloge",
+      html: `
+<p class="lede">Referenzmodelle sind wiederverwendbare Vorlagen, mit denen man Architekturen gestalten und bewerten kann.</p>
+<h3>Referenzmodelle</h3>
+<ul>
+<li>können genutzt werden, um Architekturen zu <strong>gestalten und zu bewerten</strong>,</li>
+<li>sind <strong>nicht immer</strong> Teil eines Frameworks,</li>
+<li>eignen sich für technische <strong>und</strong> fachliche Architekturen.</li>
+</ul>
+<h3>TOGAF Technical Reference Model (TRM)</h3>
+<p>Beschreibt eine generische Anwendungsplattform, von oben nach unten:</p>
+<ol>
+<li><strong>Application Software</strong>: Business Applications und Infrastructure Applications</li>
+<li><strong>Application Platform Interface</strong></li>
+<li><strong>Application Platform</strong>: Menge anwendungsübergreifender Dienste, die konkrete Anwendungen benötigen</li>
+<li><strong>Communications Infrastructure Interface</strong></li>
+<li><strong>Communications Infrastructure</strong>: physische und logische Vernetzung von Systemen</li>
+</ol>
+<p class="caption">Laut Lernkontrollfrage 6.2 ist „besteht aus vier Hauptelementen“ falsch; richtig sind die Aussagen zur Anwendungsplattform und zur Kommunikationsinfrastruktur.</p>
+<p><strong>III-RM</strong> (Integrated Information Infrastructure Reference Model): zweites TOGAF-Referenzmodell, Fokus auf Informationsflüsse und Integration (Boundaryless Information Flow).</p>
+<h3>EAM Pattern Catalog (TU München)</h3>
+<p>Ein Musterkatalog mit erprobten Lösungen für wiederkehrende Probleme im EAM, enthält konkrete Maßnahmen und Aktivitäten zur Gestaltung des Architekturmanagements; <strong>keine</strong> TOGAF-Erweiterung.</p>
+<table>
+<tr><th>Mustertyp</th><th>Inhalt</th></tr>
+<tr><td><strong>C-Patterns</strong>: Management Concerns</td><td>Ziele, Probleme, Herausforderungen beim Management der Unternehmensarchitektur</td></tr>
+<tr><td><strong>M-Patterns</strong>: Methodologies</td><td>Vorgehensweisen, um ein Concern zu adressieren</td></tr>
+<tr><td><strong>V-Patterns</strong>: Viewpoints</td><td>Darstellungsformen; unterstützen konkrete Vorgehensweisen und die <strong>Kommunikation mit Stakeholdern</strong></td></tr>
+<tr><td><strong>I-Patterns</strong>: Information Models</td><td>Informationsmodelle, die die Daten für die Viewpoints beschreiben</td></tr>
+</table>
+<p>Die Mustertypen hängen voneinander ab: Concern → Methode → Viewpoint → Informationsmodell.</p>
+`
+    }
+  ],
+  cards: [
+    { ch: "begriffe", q: "Wofür wird der Begriff IT-Architektur verwendet?", a: "Für Aktivitäten (Struktur entscheiden), für die Ergebnisse eines Architekten und für das Berufsfeld." },
+    { ch: "begriffe", q: "Facharchitektur vs. Softwarearchitektur vs. IT-Unternehmensarchitektur?", a: "Fach: Prozesse und Geschäftsobjekte. Software: Aufbau eines Systems. Unternehmensarchitektur: Gesamtheit aller Anwendungen, Daten, Infrastruktur." },
+    { ch: "begriffe", q: "Was ist EAM?", a: "Eine Managementfunktion, die die IT-Landschaft am Geschäftsmodell ausrichtet: gestalten, dokumentieren, analysieren, planen, durchsetzen." },
+    { ch: "begriffe", q: "Wie hängen Geschäftsstrategie, IT-Strategie und EAM zusammen?", a: "IT-Strategie wird aus der Geschäftsstrategie abgeleitet und gibt den Rahmen für EAM. EAM führt vom IST zum SOLL." },
+    { ch: "begriffe", q: "An wen berichtet der IT-Unternehmensarchitekt?", a: "Direkt an den CIO." },
+    { ch: "begriffe", q: "Nenne die Ziele des EAM.", a: "Business-IT-Alignment, Kostenmanagement, Sourcing, Time-to-Market, Kundenzufriedenheit (Fachbereiche), Heterogenität senken, Merger-Management, Compliance/Sicherheit/Risiko." },
+    { ch: "begriffe", q: "Was bestimmen Sourcing-Strategien?", a: "Wie stark externe Dienstleister einbezogen werden und welche Systeme selbst erstellt oder beschafft werden." },
+    { ch: "begriffe", q: "Welche Gesetze/Regeln betreffen Compliance im EAM?", a: "z. B. BDSG/DSGVO, Basel II, SOX, HGB, KonTraG." },
+    { ch: "begriffe", q: "Die vier Prozesskategorien des EAM?", a: "Organisation & Richtlinien, Planung, Umsetzung, Unterstützung." },
+    { ch: "begriffe", q: "Was gehört zur Kategorie Unterstützung?", a: "Modellierung und Audit (intern oder extern): Querschnittsaktivitäten begleitend zu allen anderen." },
+    { ch: "portfolio", q: "Der Zyklus des Portfoliomanagements?", a: "Anwendungshandbuch → Portfolioanalyse → Bebauungsplanung → Umsetzung → Handbuch aktualisieren." },
+    { ch: "portfolio", q: "Wie sollte man ein Anwendungshandbuch anlegen?", a: "Als Minimalversion starten, bei Bedarf erweitern, stets aktuell halten, eindeutige IDs." },
+    { ch: "portfolio", q: "Was leistet die Portfolioanalyse?", a: "Bewertet das IST-Portfolio, liefert Informationen für die Bebauungsplanung und ist Grundlage für Investitionsentscheidungen." },
+    { ch: "portfolio", q: "Die vier BCG-Felder?", a: "Question Mark, Star, Cash Cow, Poor Dog." },
+    { ch: "portfolio", q: "Was ist eine Cash Cow?", a: "Hoher Marktanteil, niedriges Wachstum." },
+    { ch: "portfolio", q: "Achsen der Ward/Griffiths/Peppard-Matrix?", a: "Aktueller und künftiger Beitrag der Anwendung zur Zielerreichung." },
+    { ch: "portfolio", q: "Die vier Anwendungskategorien nach Ward/Griffiths/Peppard?", a: "High Potential, strategisch, Kernprozesse, Unterstützungsprozesse." },
+    { ch: "portfolio", q: "Umgang mit Anwendungen für Unterstützungsprozesse?", a: "So wenig Aufwand wie möglich; Kandidaten für Zukauf oder Auslagerung." },
+    { ch: "portfolio", q: "Umgang mit Kernprozess-Anwendungen?", a: "Hohe Qualität und Zuverlässigkeit, aktives Kostenmanagement, Änderungen nur bei Wettbewerbsrisiko." },
+    { ch: "portfolio", q: "Worauf beruhen Metriken und Dashboards?", a: "Kontinuierliche Messung und definierte Grenzwerte; verdichtete Kennzahlen grafisch dargestellt." },
+    { ch: "portfolio", q: "Wozu dienen Capabilities in der Portfolioanalyse?", a: "Abgleich mit benötigten Fähigkeiten: Überinvestitionen und unterstützungslose Capabilities erkennen." },
+    { ch: "portfolio", q: "Die Schritte der Bebauungsplanung?", a: "Scoping, Analyse, Design (Ziellandschaft), Abstimmung, Umsetzungsplanung." },
+    { ch: "governance", q: "Governance-Hierarchie?", a: "Corporate → Technology → IT → Architektur-Governance." },
+    { ch: "governance", q: "Aufbau- vs. Ablauforganisation?", a: "Aufbau: Strukturen, Rollen, Gremien. Ablauf: Prozesse." },
+    { ch: "governance", q: "Aufgaben des IT-Komitees?", a: "Beschließt IT-Strategie und Investitionsplanung, entscheidet fachliche Anforderungen und Budget, berichtet an den Gesamtvorstand." },
+    { ch: "governance", q: "Wer sitzt im IT-Komitee?", a: "Vorsitz IT-Leiter oder Vorstand; Vertreter der Fachbereiche und Zentralfunktionen (nicht nur IT)." },
+    { ch: "governance", q: "Aufgaben des IT-Architekturboards?", a: "Entscheidet Architekturänderungen und Standards, überwacht die Umsetzung der IT-Strategie, Vorschlagsrecht zur Strategie." },
+    { ch: "governance", q: "Wer leitet das Architekturboard?", a: "IT-Leiter oder Chefarchitekt (nicht immer der Chefarchitekt)." },
+    { ch: "governance", q: "Was ist die Architekturgruppe?", a: "Stabsstelle der Unternehmensarchitekten: berät, schlägt vor, begleitet Projekte, gibt keine Weisungen." },
+    { ch: "governance", q: "Wer entscheidet die IT-Strategie, wer technische Standards?", a: "IT-Strategie: IT-Komitee. Standards/Architektur: Architekturboard." },
+    { ch: "governance", q: "Lebenszyklus einer Richtlinie?", a: "Bedarf erkennen, entwerfen, abstimmen, kommunizieren, durchsetzen, aktualisieren, abschaffen." },
+    { ch: "governance", q: "Wie formuliert man eine Richtlinie?", a: "Nutzer- und ergebnisorientiert (WAS, nicht WIE), Stakeholder-Input aufnehmen, formell verabschieden." },
+    { ch: "governance", q: "Ziel des Architektur-Kick-offs?", a: "Kooperationsbereitschaft herstellen; kritische Punkte, Schnittstellen, Richtlinien benennen; Protokoll." },
+    { ch: "governance", q: "Ziel des Architektur-Jour-fixe?", a: "Ergebnisse und Verbesserungsvorschläge besprechen, Risiken/Schnittstellen aktualisieren, allgemeiner Austausch inkl. Managementunterstützung." },
+    { ch: "governance", q: "Wie gelten Abhängigkeiten zu anderen Systemen?", a: "Als Risikofaktoren; sie können sich ändern und werden kontinuierlich thematisiert." },
+    { ch: "modellierung", q: "Wann sollte man ein Architekturmodell erstellen?", a: "Erst wenn klar ist, welchen Zweck es erfüllt, wer es nutzt und wer es pflegt." },
+    { ch: "modellierung", q: "Was ist das Zachman-Framework?", a: "Eine Ontologie/ein Klassifikationsschema mit 6 Perspektiven × 6 Fragen; keine Methode." },
+    { ch: "modellierung", q: "Die sechs Spalten von Zachman?", a: "What (Data), How (Function), Where (Network), Who (People), When (Time), Why (Motivation)." },
+    { ch: "modellierung", q: "Die sechs Zeilen von Zachman?", a: "Scope, Enterprise, System, Technology, Components, Functioning." },
+    { ch: "modellierung", q: "Was zeigt eine Prozesslandkarte?", a: "Steuerungs-, Kern- und Unterstützungsprozesse auf sehr hoher Abstraktion; Symbol nicht standardisiert." },
+    { ch: "modellierung", q: "Was zeigt eine Prozessunterstützungskarte?", a: "Welche Anwendungen welche Prozesse in welchen Organisationseinheiten unterstützen; zeigt Heterogenität." },
+    { ch: "modellierung", q: "Was zeigt eine Clusterkarte?", a: "Zugehörigkeit von Anwendungen zu logischen Einheiten (Standort, Abteilung, Domäne)." },
+    { ch: "modellierung", q: "Was zeigt eine Intervallkarte?", a: "Dauer und Zeiträume, z. B. von Änderungsprojekten." },
+    { ch: "modellierung", q: "Was zeigt eine Blueprint-Grafik?", a: "Erlaubte Technologien: grün Standard, gelb Ausnahme/auslaufend, rot nicht erlaubt." },
+    { ch: "modellierung", q: "Standardkonformitätsübersicht?", a: "Clusterkarte mit eingefärbten Elementen, zeigt die Standardeinhaltung im IST und veranschaulicht Entscheidungen." },
+    { ch: "modellierung", q: "Farben im Bebauungsplan?", a: "Grün Standard/bleibt, rot wird geändert/abgelöst, gelb geplant." },
+    { ch: "togaf", q: "Was enthalten Frameworks?", a: "Best Practices: Vorgehensmodelle (WIE) und Strukturierungshilfen (WAS); als Vorlage, nicht vollständig umzusetzen." },
+    { ch: "togaf", q: "Framework-Kategorien mit Beispiel?", a: "Behörden (FEAF), Management (TOGAF, ARIS, Zachman), Militär (DoDAF, NAF), Fertigung (CIMOSA), Technologie (RM-ODP), Interoperabilität (EIF, SAGA), ergänzend (ISO/IEC 42010)." },
+    { ch: "togaf", q: "TOGAF: Herkunft?", a: "The Open Group, seit 1995, basiert auf TAFIM (US DoD), Version 9.2." },
+    { ch: "togaf", q: "Die sieben Teile von TOGAF?", a: "Einführung, ADM, Richtlinien & Techniken, Content Framework, Enterprise Continuum & Tools, Referenzmodelle, Capability Framework." },
+    { ch: "togaf", q: "Architekturebenen in TOGAF?", a: "Geschäft → Informationssysteme (Daten + Anwendungen) → Technologie; aufeinander aufbauend." },
+    { ch: "togaf", q: "Die ADM-Phasen?", a: "Preliminary, A Vision, B Business, C Informationssysteme, D Technologie, E Lösungen, F Migration, G Governance, H Change; Mitte: Requirements Management." },
+    { ch: "togaf", q: "In welchen ADM-Phasen entsteht das Architekturzielbild?", a: "B, C und D." },
+    { ch: "referenz", q: "Wozu Referenzmodelle?", a: "Architekturen gestalten und bewerten; fachlich wie technisch; nicht immer Teil eines Frameworks." },
+    { ch: "referenz", q: "Elemente des TOGAF TRM?", a: "Application Software (Business/Infrastructure Apps), Application Platform Interface, Application Platform, Communications Infrastructure Interface, Communications Infrastructure." },
+    { ch: "referenz", q: "Was ist das III-RM?", a: "Integrated Information Infrastructure Reference Model von TOGAF: Informationsflüsse und Integration." },
+    { ch: "referenz", q: "Die vier Mustertypen des EAM Pattern Catalog?", a: "C-Patterns (Concerns), M-Patterns (Methoden), V-Patterns (Viewpoints), I-Patterns (Informationsmodelle)." },
+    { ch: "referenz", q: "Was sind Management Concerns?", a: "Ziele, Probleme oder Herausforderungen beim Management der Unternehmensarchitektur." },
+    { ch: "referenz", q: "Wozu dienen Viewpoints?", a: "Darstellungsformen; unterstützen Vorgehensweisen und die Kommunikation mit Stakeholdern." }
+  ],
+  quiz: [
+    { ch: "begriffe", q: "LKF 1.1 · Der Begriff IT-Architektur …", o: ["wird verwendet, um Aktivitäten zu kennzeichnen, in denen entschieden wird, wie ein System strukturiert und aufgebaut ist.", "wird verwendet, um die Menge von Ergebnissen zu beschreiben, für die ein IT-Architekt verantwortlich ist.", "wird verwendet, um das Berufsfeld von IT-Architekten zu bezeichnen."], a: [0, 1, 2], fixed: true, e: "Alle drei Verwendungen sind richtig." },
+    { ch: "begriffe", q: "LKF 1.2 · Enterprise Architecture Management (EAM) …", o: ["ist eine Managementfunktion.", "liefert die Vorgaben für die IT-Strategie.", "zielt darauf ab, die IT-Infrastruktur einer Organisation möglichst passgenau an deren Geschäftsmodell auszurichten."], a: [0, 2], fixed: true, e: "Die IT-Strategie gibt den Rahmen für EAM vor, nicht umgekehrt." },
+    { ch: "begriffe", q: "LKF 1.3 · Sourcing-Strategien …", o: ["bestimmen, in welchem Maße externe Dienstleister in Aktivitäten der IT-Organisation einbezogen werden sollen.", "bestimmen, welche Arten von Systemen selbst erstellt und welche beschafft werden.", "haben keinen Einfluss darauf, wer Infrastrukturdienste erbringt."], a: [0, 1], fixed: true, e: "Sourcing legt auch fest, wer Infrastrukturdienste erbringt." },
+    { ch: "begriffe", q: "LKF 1.4 · Die Ziele Compliance, Sicherheit und Risikomanagement …", o: ["sind nur in Ausnahmefällen für das IT-Management relevant.", "werden zum Teil durch Gesetze vorgegeben.", "enthalten Rahmenbedingungen, die auch von der IT-Abteilung sorgfältig umgesetzt werden müssen."], a: [1, 2], fixed: true, e: "z. B. BDSG, SOX, KonTraG, Basel II." },
+    { ch: "begriffe", q: "LKF 1.5 · Welche Aussage zur Prozesskategorie „Unterstützung“ ist korrekt?", o: ["Die Evaluierung und Prüfung von Artefakten und Prozessen im EAM erfolgt immer durch externe Prüfer.", "Querschnittsaktivitäten werden in der Regel begleitend zu allen anderen Aktivitäten im EAM durchgeführt.", "Der Einsatz grafischer Modelle ist eine zentrale Kernaktivität im EAM."], a: [1], fixed: true, e: "Audits intern oder extern; Modellierung ist Unterstützung, keine Kernaktivität." },
+    { ch: "portfolio", q: "LKF 2.1 · Das Anwendungshandbuch …", o: ["sollte als Minimalversion begonnen und erst später nach konkretem Bedarf um weitere Eigenschaften erweitert werden.", "sollte für jede Anwendung die wichtigsten Daten enthalten, diese müssen jedoch nicht immer aktuell sein.", "sollte für jede Anwendung möglichst alle verfügbaren Daten enthalten, damit bei Bedarf später alle Daten sofort verfügbar sind."], a: [0], fixed: true, e: "Klein anfangen und aktuell halten." },
+    { ch: "portfolio", q: "LKF 2.2 · Die Portfolioanalyse …", o: ["erfolgt auf Basis des im Anwendungshandbuch dokumentierten Ist-Anwendungsportfolios.", "liefert Informationen für die Bebauungsplanung und bildet damit die Grundlage für das Anwendungshandbuch.", "bildet die Grundlage für Investitionsentscheidungen."], a: [0, 2], fixed: true, e: "Das Handbuch ist Grundlage der Analyse, nicht umgekehrt." },
+    { ch: "portfolio", q: "LKF 2.3 · Die Bebauungsplanung einer IT-Anwendungslandschaft …", o: ["erfolgt unter anderem auf Basis des Anwendungshandbuchs.", "umfasst unter anderem die Aktivitäten zur Abstimmung und Planung der Umsetzungsmaßnahmen.", "sollte auch aktuelle fachliche Trends und Marktentwicklungen berücksichtigen."], a: [0, 1, 2], fixed: true, e: "Alle drei richtig." },
+    { ch: "portfolio", q: "LKF 2.4 · Beim Portfoliomanagement nach Ward/Griffiths/Peppard …", o: ["werden Anwendungen in Felder einer Marktanteil-Wachstum-Matrix eingeteilt.", "werden Anwendungen mit hohen Wachstumsraten immer als „Star“ klassifiziert.", "werden Anwendungen mit hohem Marktanteil und niedrigen Wachstumsraten als „Cash Cow“ klassifiziert."], a: [0, 2], fixed: true, e: "Ein Star braucht hohes Wachstum und hohen Marktanteil. Signalwort „immer“." },
+    { ch: "portfolio", q: "LKF 2.5 · Der Einsatz von Metriken und Dashboards bei der Portfolioanalyse …", o: ["ermöglicht eine grafische Darstellung verdichteter Kennzahlen zur Bewertung von Anwendungen.", "wird durch eine kontinuierliche Messung bestimmter Werte und definierte Grenzwerte unterstützt.", "ist nur bedingt zu empfehlen, da Messwerte bei der Verdichtung verfälscht werden können."], a: [0, 1], fixed: true, e: "Metriken und Dashboards sind eine empfohlene Technik." },
+    { ch: "governance", q: "LKF 3.1 · Das IT-Komitee …", o: ["ist ein Steuerungsgremium, das unter anderem die IT-Investitionsplanung beschließt.", "setzt sich ausschließlich aus Vertretern von IT-Abteilungen zusammen.", "berichtet an den Gesamtvorstand bzw. dessen Vorsitzenden."], a: [0, 2], fixed: true, e: "Mitglieder kommen auch aus Fachbereichen und Zentralfunktionen." },
+    { ch: "governance", q: "LKF 3.2 · Das IT-Architekturboard …", o: ["entscheidet über Änderungsmaßnahmen der IT-Unternehmensarchitektur.", "überwacht die Umsetzung der IT-Strategie und hat Vorschlagsrechte unter anderem zu Themen der IT-Strategie.", "wird immer vom Chefarchitekten geleitet."], a: [0, 1], fixed: true, e: "Vorsitz IT-Leiter oder Chefarchitekt. Signalwort „immer“." },
+    { ch: "governance", q: "LKF 3.3 · Die erfolgreiche Umsetzung von Richtlinien …", o: ["hängt häufig maßgeblich von einer breiten Akzeptanz der Richtlinie ab.", "wird durch eine formelle Verabschiedung durch ein Leitungsgremium unterstützt, da es somit eine offizielle Legitimierung für deren Durchsetzung gibt.", "umfasst auch das periodische Überprüfen und gegebenenfalls ein Anpassen bereits verabschiedeter Richtlinien."], a: [0, 1, 2], fixed: true, e: "Alle drei richtig: Akzeptanz, Legitimation, Pflege." },
+    { ch: "governance", q: "LKF 3.4 · Insbesondere Abhängigkeiten zu anderen Systemen …", o: ["können sich im Projektverlauf ändern, insbesondere wenn durch andere Projekte technische Schnittstellen verändert werden.", "stellen kein übermäßig hohes Risiko dar.", "gelten als Risikofaktoren und werden von der Architekturgruppe kontinuierlich thematisiert."], a: [0, 2], fixed: true, e: "Abhängigkeiten sind Risikofaktoren." },
+    { ch: "governance", q: "LKF 3.5 · Ziel eines Architektur-Jour-fixe ist …", o: ["die Gewährleistung einer kontinuierlichen Begleitung und des Austausches zwischen den Projektarchitekturen und dem IT-Architekturboard.", "die Besprechung von Ergebnissen und von Verbesserungsvorschlägen.", "unter anderem auch ein allgemeiner Austausch über die Managementunterstützung gegenüber dem Projekt."], a: [1, 2], fixed: true, e: "Der Jour fixe findet zwischen Unternehmensarchitekt (Architekturgruppe) und Projektarchitekt statt, nicht mit dem Architekturboard." },
+    { ch: "modellierung", q: "LKF 4.1 · Modelle im IT-Architekturmanagement …", o: ["dienen zwar der Veranschaulichung, jedoch nicht der Kommunikationsunterstützung.", "sind die wichtigsten Artefakte, deshalb ist die Erstellung von Modellen die zentrale Aktivität im IT-Architekturmanagement.", "sollten erst erstellt werden, wenn klar ist, welcher Zweck mit ihnen erfüllt wird."], a: [2], fixed: true, e: "Modellierung ist unterstützend; Modelle dienen auch der Kommunikation." },
+    { ch: "modellierung", q: "LKF 4.2 · Die Prozesslandkarte …", o: ["stellt dar, welche Geschäftsprozesse durch welche Anwendungen unterstützt werden.", "stellt Prozesse mit dem internationalen Standardsymbol für Prozess dar.", "ist eine Darstellung auf einer sehr hohen Abstraktionsebene."], a: [2], fixed: true, e: "Anwendungen zeigt die Prozessunterstützungskarte; ein Standardsymbol gibt es nicht." },
+    { ch: "modellierung", q: "LKF 4.3 · Prozessunterstützungskarten …", o: ["ermöglichen die Darstellung von Teilprozessen zu Prozessen.", "ermöglichen die Darstellung von Systemunterstützung zu Prozessen auf der Ebene verschiedener Organisationseinheiten.", "unterstützen die Darstellung der Heterogenität einer IT-Anwendungslandschaft."], a: [0, 1, 2], fixed: true, e: "Alle drei richtig." },
+    { ch: "modellierung", q: "LKF 4.4 · Clusterkarten …", o: ["können als Intervallkarte eingesetzt werden, um die Dauer von Änderungsprojekten aufzuzeigen.", "unterstützen die Darstellung der Zugehörigkeit von Anwendungen zu logischen Einheiten, bspw. Standorte oder Abteilungen.", "haben als Grundlage der Clusterung immer den Unternehmensstandort."], a: [1], fixed: true, e: "Dauer zeigt die Intervallkarte; Clusterkriterium ist frei wählbar." },
+    { ch: "modellierung", q: "LKF 4.5 · Die Standardkonformitätsübersicht …", o: ["ist eine andere Bezeichnung für Blueprint-Grafik, erfüllt jedoch den gleichen Zweck.", "ist, wie die Blueprint-Grafik, eine Clusterkarte mit eingefärbten Elementen.", "dient der Veranschaulichung von Entscheidungen des IT-Architekturmanagements."], a: [1, 2], fixed: true, e: "Sie ist eine eigene Darstellung, nicht nur ein anderer Name. Für Lektion 4 gibt es keine Musterlösung im Ordner; b und c sind laut Skript beide zutreffend." },
+    { ch: "togaf", q: "LKF 5.1 · Frameworks im IT-Architekturmanagement …", o: ["dienen als konkrete Vorgabe und sollten möglichst vollständig umgesetzt werden.", "dokumentieren Best Practices zum Vorgehen bei der Einführung, Gestaltung und Überwachung von IT-Architekturen.", "dienen in der Regel als Vorlage, die zur Gestaltung unternehmensspezifischer Vorgehensweisen genutzt werden kann."], a: [1, 2], fixed: true, e: "Frameworks sind Vorlagen, keine vollständig umzusetzenden Vorgaben." },
+    { ch: "togaf", q: "LKF 5.2 · Frameworks im IT-Architekturmanagement …", o: ["enthalten neben Vorgehensmodellen auch Strukturierungshilfen, mit denen die Unterteilung der IT-Unternehmensarchitektur in handhabbare Einheiten unterstützt wird.", "sind in der Regel Universalframeworks, mit denen sich eine große Bandbreite von Fachdomänen abdecken lässt.", "enthalten immer alle Aktivitäten oder Sichten, die beim tatsächlichen Einsatz in einem Unternehmen benötigt werden."], a: [0], fixed: true, e: "Frameworks sind meist domänenspezifisch und nie vollständig." },
+    { ch: "togaf", q: "LKF 5.3 · Welche Aussagen zu Frameworks sind richtig?", o: ["Es gibt weltweit nur 7 relevante Architekturframeworks.", "Die Menge der Architekturframeworks lässt sich in Kategorien wie Militär-Frameworks oder Management-Frameworks unterteilen.", "Frameworks von Regierungen und speziellen Behörden stellen Vorschriften dar, die nur in diesem speziellen Kontext eingesetzt werden."], a: [1, 2], fixed: true, e: "Laut Musterlösung b und c. Falsch ist a: es gibt deutlich mehr als 7 Frameworks." },
+    { ch: "togaf", q: "LKF 5.4 · Die in TOGAF definierten Architekturebenen …", o: ["sind Facharchitektur, Geschäftsarchitektur, Datenarchitektur und Anwendungsarchitektur.", "Geschäftsarchitektur und Infrastrukturarchitektur sind die wichtigsten Ebenen, alle anderen können nachgelagert betrachtet werden.", "sind als aufeinander aufbauende Ebenen organisiert, wobei beispielsweise die Datenarchitektur Anforderungen an die Infrastrukturarchitektur stellt."], a: [2], fixed: true, e: "Geschäft → Daten/Anwendungen → Technologie, aufeinander aufbauend." },
+    { ch: "togaf", q: "LKF 5.5 · Die Entwicklung des Architekturzielbildes …", o: ["erfolgt in TOGAF ADM in den Phasen B, C und D.", "erfolgt separat für jede Architekturebene, beginnend mit der Geschäftsarchitektur.", "wird durch ein in TOGAF beschriebenes Vorgehen zum Architekturentwurf unterstützt, das für jede Architekturebene durchgeführt wird."], a: [0, 1, 2], fixed: true, e: "Alle drei richtig." },
+    { ch: "referenz", q: "LKF 6.1 · Referenzmodelle im Architekturmanagement …", o: ["sind immer Teil eines Architekturframeworks.", "können genutzt werden, um Architekturen zu gestalten und zu bewerten.", "eignen sich als Vorlage zur Beschreibung technischer, jedoch nicht fachlicher Architekturen."], a: [1], fixed: true, e: "Signalwörter „immer“ und „jedoch nicht“." },
+    { ch: "referenz", q: "LKF 6.2 · Das Technical Reference Model aus TOGAF …", o: ["ist ein Referenzmodell zur Beschreibung von Anwendungsplattformen und besteht aus vier Hauptelementen.", "enthält das Element Anwendungsplattform, das anwendungsübergreifende Dienste umfasst, die konkrete Softwareanwendungen benötigen.", "enthält das Element Kommunikationsinfrastruktur zur physikalischen und logischen Vernetzung von Systemen."], a: [1, 2], fixed: true, e: "Die Elementzahl „vier“ stimmt nicht." },
+    { ch: "referenz", q: "LKF 6.3 · Der EAM Pattern Catalog …", o: ["enthält Referenzmodelle für Prozesse oder Architekturen auf verschiedenen Ebenen.", "enthält konkrete Maßnahmen und Aktivitäten zur konkreten Gestaltung von IT-Architekturmanagement.", "ist ein Erweiterungselement von TOGAF."], a: [1], fixed: true, e: "Er stammt von der TU München und ist keine TOGAF-Erweiterung." },
+    { ch: "referenz", q: "LKF 6.4 · Der Begriff Management Concerns …", o: ["bezeichnet eine Menge von EAM-Mustern zur Ermittlung der Standardkonformität.", "bezeichnet eine Menge von Zielen, Problemen oder Herausforderungen beim Management von IT-Unternehmensarchitekturen.", "bezeichnet einen Führungsstil aus dem IT-Management."], a: [1], fixed: true, e: "C-Patterns = Concerns." },
+    { ch: "referenz", q: "LKF 6.5 · Mit Hilfe von Management Viewpoints aus dem EAM Pattern Catalog …", o: ["können konkrete Vorgehensweisen gezielt unterstützt werden.", "wird die Kommunikation mit den Stakeholdern unterstützt.", "sind eine Kategorie von Mustertypen gemeint, die untereinander Abhängigkeiten haben können."], a: [0, 1], fixed: true, e: "Musterlösung: a und b." },
+    { ch: "begriffe", q: "Woraus wird die IT-Strategie abgeleitet?", o: ["Aus dem EAM", "Aus der Geschäftsstrategie", "Aus dem Bebauungsplan", "Aus TOGAF"], a: 1, e: "Geschäftsstrategie → IT-Strategie → Rahmen für EAM." },
+    { ch: "begriffe", q: "Welche Architekturebene betrachtet die Gesamtheit aller Anwendungen und Infrastruktur eines Unternehmens?", o: ["Softwarearchitektur", "Facharchitektur", "IT-Unternehmensarchitektur", "Systemarchitektur"], a: 2, e: "Softwarearchitektur betrachtet ein einzelnes System." },
+    { ch: "begriffe", q: "Wer ist mit „Kunden“ beim EAM-Ziel Kundenzufriedenheit gemeint?", o: ["Endkunden des Unternehmens", "Die Fachbereiche als Kunden der IT", "Lieferanten", "Aktionäre"], a: 1, e: "Die IT dient den Fachbereichen." },
+    { ch: "begriffe", q: "Zu welcher Prozesskategorie gehört das Portfoliomanagement?", o: ["Organisation & Richtlinien", "Planung", "Umsetzung", "Unterstützung"], a: 1, e: "Planung: IT-Strategie, Capabilities, Portfoliomanagement." },
+    { ch: "portfolio", q: "Welche Anwendungen sind typische Kandidaten für Zukauf oder Auslagerung?", o: ["High Potential", "Strategische", "Kernprozess-Anwendungen", "Anwendungen für Unterstützungsprozesse"], a: 3, e: "Minimaler Aufwand, nicht wertschöpfend." },
+    { ch: "portfolio", q: "Welche Anwendungen gelten als „Arbeitstiere“ mit aktivem Kostenmanagement?", o: ["High Potential", "Strategische", "Kernprozess-Anwendungen", "Unterstützungsprozesse"], a: 2, e: "Rückgrat der Wertschöpfung." },
+    { ch: "portfolio", q: "Was ist das Ergebnis der Bebauungsplanung?", o: ["Das Anwendungshandbuch", "Der IT-Bebauungsplan (SOLL und Maßnahmen)", "Die IT-Strategie", "Ein Dashboard"], a: 1, e: "Strategische IT-Planung legt den SOLL-Zustand fest." },
+    { ch: "portfolio", q: "Was ist der ideale Verlauf eines Produkts in der BCG-Matrix?", o: ["Star → Question Mark → Poor Dog", "Question Mark → Star → Cash Cow", "Cash Cow → Star → Question Mark", "Poor Dog → Cash Cow"], a: 1, e: "Risiko: Abrutschen zum Poor Dog." },
+    { ch: "governance", q: "Wer entscheidet in der Regel über technische Standards und Richtlinien?", o: ["IT-Komitee", "Architekturboard", "Architekturgruppe", "Linieneinheiten"], a: 1, e: "Die Architekturgruppe erarbeitet die Vorschläge." },
+    { ch: "governance", q: "Welche Organisationsform hat die Architekturgruppe?", o: ["Linienstelle mit Weisungsbefugnis", "Stabsstelle (beratend, ohne Weisungen)", "Lenkungsausschuss", "Externe Beratung"], a: 1, e: "Ein Stab berät, vergibt aber keine Arbeitsanweisungen." },
+    { ch: "governance", q: "Welche Reihenfolge der Governance-Ebenen ist richtig (von oben)?", o: ["IT → Corporate → Architektur → Technology", "Corporate → Technology → IT → Architektur", "Architektur → IT → Technology → Corporate", "Corporate → IT → Technology → Architektur"], a: 1, e: "Jede Ebene konkretisiert die darüberliegende." },
+    { ch: "governance", q: "Wie sollten Richtlinien formuliert sein?", o: ["Detailliert das WIE vorschreiben", "Nutzer- und ergebnisorientiert: das WAS vorgeben", "Möglichst technisch und vollständig", "Ohne Stakeholder-Input, um schnell zu sein"], a: 1, e: "Ergebnisorientiert, mit Input der Betroffenen." },
+    { ch: "governance", q: "Was ist das wichtigste Ziel des Architektur-Kick-offs?", o: ["Das Budget festlegen", "Kooperationsbereitschaft zwischen Unternehmens- und Projektarchitekt herstellen", "Das Projekt abnehmen", "Den Bebauungsplan ändern"], a: 1, e: "Der Unternehmensarchitekt soll beratend, nicht als „Wachhund“ auftreten." },
+    { ch: "modellierung", q: "Was ist das Zachman-Framework?", o: ["Eine Vorgehensmethode mit Phasen A–H", "Eine Ontologie / ein Klassifikationsschema, keine Methode", "Ein Referenzmodell für Kommunikationsinfrastruktur", "Ein Musterkatalog"], a: 1, e: "Phasen A–H gehören zum TOGAF ADM." },
+    { ch: "modellierung", q: "Welche Zachman-Spalte beantwortet die Frage „Why“?", o: ["Data", "Network", "Time", "Motivation"], a: 3, e: "What = Data, How = Function, Where = Network, Who = People, When = Time, Why = Motivation." },
+    { ch: "modellierung", q: "Welche Darstellung zeigt die Dauer von Änderungsprojekten?", o: ["Clusterkarte", "Intervallkarte", "Prozesslandkarte", "Blueprint-Grafik"], a: 1, e: "Zeitachse mit Intervallen." },
+    { ch: "modellierung", q: "Welche Darstellung zeigt erlaubte Technologien in Grün, Gelb und Rot?", o: ["Blueprint-Grafik", "Informationsflussgrafik", "Prozessunterstützungskarte", "Geschäftsobjektmodell"], a: 0, e: "Grün Standard, gelb Ausnahme/auslaufend, rot nicht erlaubt." },
+    { ch: "togaf", q: "Auf welchem Vorgänger basiert TOGAF?", o: ["Zachman", "TAFIM", "DoDAF", "ARIS"], a: 1, e: "TAFIM des US-Verteidigungsministeriums." },
+    { ch: "togaf", q: "Was steht im Zentrum des TOGAF ADM?", o: ["Architecture Vision", "Requirements Management", "Migration Planning", "Preliminary"], a: 1, e: "Requirements Management ist mit allen Phasen verbunden." },
+    { ch: "togaf", q: "Welche ADM-Phase behandelt Daten- und Anwendungsarchitektur?", o: ["B", "C", "D", "E"], a: 1, e: "B Business, C Informationssysteme, D Technologie." },
+    { ch: "togaf", q: "Zu welcher Framework-Kategorie gehört DoDAF?", o: ["Management", "Militär", "Fertigung", "Interoperabilität"], a: 1, e: "Department of Defense Architecture Framework; NAF ebenfalls Militär." },
+    { ch: "togaf", q: "Was beantworten Vorgehensmodelle in Frameworks?", o: ["WAS wird betrachtet?", "WIE wird Architekturmanagement betrieben?", "WER entscheidet?", "WANN wird migriert?"], a: 1, e: "Strukturierungshilfen beantworten das WAS." },
+    { ch: "referenz", q: "Welches Element des TOGAF TRM umfasst anwendungsübergreifende Dienste?", o: ["Application Software", "Application Platform", "Communications Infrastructure", "Business Applications"], a: 1, e: "Die Anwendungsplattform liefert Dienste für konkrete Anwendungen." },
+    { ch: "referenz", q: "Was beschreiben I-Patterns im EAM Pattern Catalog?", o: ["Ziele und Probleme", "Methoden", "Darstellungsformen", "Informationsmodelle"], a: 3, e: "C = Concerns, M = Methoden, V = Viewpoints, I = Informationsmodelle." }
+  ]
+};
+
+const COURSES = [BRS, ITPM, ITAM];
 /* @@INHALT-ENDE@@ */
 
 /* =====================================================================
@@ -1395,15 +1800,24 @@ const COURSES = [BRS, ITPM];
 const STORE_KEY = "ls-progress-v1";
 
 const store = {
-  data: { read: {}, cards: {}, quiz: {}, wrong: {}, exams: {}, sessions: [] },
+  // read: gelesene Kapitel · cards: Leitner-Fach und Fälligkeit · quiz: Antworten je Frage
+  // wrong: Fehlerliste · exams: Prüfungstermine · sessions: Quiz- und Prüfungsverlauf
+  // last: zuletzt gelesenes Kapitel · active: laufende Quiz-/Prüfungsrunde (zum Fortsetzen)
+  data: { read: {}, cards: {}, quiz: {}, wrong: {}, exams: {}, sessions: [], last: null, active: null, savedAt: 0 },
+  ok: true,
   load() {
     try {
       const raw = localStorage.getItem(STORE_KEY);
       if (raw) this.data = Object.assign(this.data, JSON.parse(raw));
-    } catch (e) { /* privates Fenster o. Ä. */ }
+      localStorage.setItem(STORE_KEY + "-test", "1");
+      localStorage.removeItem(STORE_KEY + "-test");
+    } catch (e) { this.ok = false; /* privates Fenster, gesperrte Website-Daten o. Ä. */ }
   },
   save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(this.data)); } catch (e) {}
+    this.data.savedAt = Date.now();
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(this.data)); this.ok = true; }
+    catch (e) { this.ok = false; }
+    if (typeof updateStorageNote === "function") updateStorageNote();
   }
 };
 store.load();
@@ -1608,6 +2022,7 @@ function viewHome() {
       <span class="neon" aria-hidden="true"></span>
     </section>
 
+    ${resumePanel()}
     <section class="block grid">
       <div class="panel stack">
         <p class="label">Gesamtfortschritt</p>
@@ -1652,6 +2067,47 @@ function viewHome() {
         </ol>
       </div>
     </section>`;
+  bindResume();
+}
+
+function activeRound() {
+  const a = store.data.active;
+  if (!a || !a.items || !a.items.length) return null;
+  const items = a.items.map(x => ({ co: course(x.c), i: x.i, order: x.o })).filter(x => x.co && x.co.quiz[x.i]);
+  if (items.length !== a.items.length) { store.data.active = null; store.save(); return null; }
+  return { a, items };
+}
+
+function resumePanel() {
+  const r = activeRound();
+  const l = store.data.last && course(store.data.last.c);
+  const lch = l && l.chapters.find(x => x.id === store.data.last.ch);
+  if (!r && !lch) return "";
+  return `<section class="block grid">
+    ${r ? `<div class="panel panel--lit stack">
+      <p class="label">Laufende ${r.a.practice ? "Quizrunde" : "Probeprüfung"}</p>
+      <p class="heading">Frage ${Math.min(r.a.pos + 1, r.items.length)} von ${r.items.length}${r.a.c && course(r.a.c) ? " · " + esc(course(r.a.c).short) : ""}</p>
+      <div class="btn-row"><button class="btn btn--primary" id="resumeRound">Fortsetzen →</button><button class="btn" id="dropRound">Verwerfen</button></div>
+    </div>` : ""}
+    ${lch ? `<div class="panel stack">
+      <p class="label">Weiterlesen</p>
+      <p class="heading">${esc(lch.title)}</p>
+      <p class="caption">${esc(l.short || l.title)}</p>
+      <div class="btn-row"><a class="btn" href="#/fach/${l.id}/kapitel/${lch.id}">Öffnen →</a></div>
+    </div>` : ""}
+  </section>`;
+}
+
+function bindResume() {
+  const rb = $("#resumeRound"), db = $("#dropRound");
+  if (rb) rb.addEventListener("click", resumeRound);
+  if (db) db.addEventListener("click", () => { store.data.active = null; store.save(); render(); });
+}
+
+function resumeRound() {
+  const r = activeRound();
+  if (!r) return render();
+  runQuiz(r.items, { c: r.a.c ? course(r.a.c) : null, practice: r.a.practice, timeLimit: r.a.timeLimit, resume: r.a });
 }
 
 function viewCourses() {
@@ -1702,6 +2158,8 @@ function viewChapter(id, chId) {
   const ch = c.chapters[i];
   const key = c.id + ":" + ch.id;
   const prev = c.chapters[i - 1], next = c.chapters[i + 1];
+  store.data.last = { c: c.id, ch: ch.id, t: Date.now() };
+  store.save();
   const nq = c.quiz.filter(q => q.ch === ch.id).length;
   const nk = c.cards.filter(k => k.ch === ch.id).length;
 
@@ -1860,11 +2318,17 @@ function viewQuizSetup(id) {
   const c = id ? course(id) : null;
   const chFilter = params.get("kapitel") || "";
   const mode = params.get("modus") || "alle";
-  if (params.get("start")) return runQuiz(shuffle(quizPool(c, chFilter, mode)), { c, practice: true });
+  if (params.get("start")) {
+    // „start“ aus der Adresse nehmen, damit ein Neuladen die laufende Runde nicht überschreibt
+    const q = new URLSearchParams(params); q.delete("start");
+    window.history.replaceState(null, "", "#/quiz" + (c ? "/" + c.id : "") + (q.toString() ? "?" + q : ""));
+    return runQuiz(shuffle(quizPool(c, chFilter, mode)), { c, practice: true });
+  }
 
   app.innerHTML = `${kicker("04", c ? (c.short || c.title) : "Alle Fächer")}
     ${c ? courseTabs(c, "quiz") : `<h1 class="title" style="margin-top:var(--space-3)">Quiz.</h1>`}
     <p class="lede" style="margin-top:var(--space-3)">Sofortiges Feedback mit Erklärung. Falsche Antworten kommen in deine Fehlerliste.</p>
+    ${resumePanel()}
     <div class="setup">
       <div class="field"><label for="cSel">Fach</label>
         <select id="cSel"><option value="">Alle Fächer</option>${COURSES.map(x => `<option value="${x.id}"${c && c.id === x.id ? " selected" : ""}>${esc(x.title)}</option>`).join("")}</select></div>
@@ -1889,6 +2353,7 @@ function viewQuizSetup(id) {
     $("#poolInfo").textContent = n + " passende Fragen.";
     $("#startQuiz").disabled = !n;
   };
+  bindResume();
   $("#cSel").addEventListener("change", () => { location.hash = "#/quiz" + ($("#cSel").value ? "/" + $("#cSel").value : "") + "?modus=" + $("#mSel").value; });
   ["#chSel", "#mSel"].forEach(s => { const el = $(s); if (el) el.addEventListener("change", info); });
   info();
@@ -1930,7 +2395,7 @@ function answerText(q, ans) {
 }
 
 function runQuiz(items, opts) {
-  const { c, practice, timeLimit } = opts;
+  const { c, practice, timeLimit, resume } = opts;
   if (!items.length) {
     app.innerHTML = `<div class="quiz panel stack"><p class="label">Quiz</p><h2 class="title">Keine passenden Fragen.</h2>
       <div class="btn-row"><a class="btn" href="#/quiz${c ? "/" + c.id : ""}">Zurück</a></div></div>`;
@@ -1939,9 +2404,24 @@ function runQuiz(items, opts) {
   let pos = 0, score = 0;
   let answered = null;   // Index (Einfachwahl) oder Array (Mehrfachwahl), gesetzt nach „Prüfen“ bzw. Wahl
   let picked = [];       // Auswahl bei Mehrfachwahl vor dem Prüfen
-  const answers = [];
-  const prepared = items.map(it => Object.assign({}, it, { order: shuffledOptions(it.q) }));
-  const started = Date.now();
+  let answers = [];
+  const prepared = items.map(it => Object.assign({}, it, { q: it.q || it.co.quiz[it.i], order: it.order || shuffledOptions(it.q || it.co.quiz[it.i]) }));
+  let started = Date.now();
+  if (resume) {
+    pos = resume.pos || 0; score = resume.score || 0; answers = resume.answers || [];
+    answered = resume.answered === undefined ? null : resume.answered;
+    picked = resume.picked || [];
+    started = resume.started || started;
+  }
+  // Laufende Runde in localStorage sichern, damit sie ein Neuladen übersteht
+  function persist() {
+    store.data.active = {
+      practice: !!practice, timeLimit: timeLimit || 0, c: c ? c.id : null,
+      items: prepared.map(p => ({ c: p.co.id, i: p.i, o: p.order })),
+      pos, score, answers, answered, picked, started
+    };
+    store.save();
+  }
   let timer = null;
   const letters = "ABCDEFGH";
 
@@ -1951,6 +2431,7 @@ function runQuiz(items, opts) {
 
   function draw() {
     if (pos >= prepared.length) return finish();
+    persist();
     const it = prepared[pos];
     const multi = isMulti(it.q);
     const reveal = answered !== null && practice;
@@ -2037,6 +2518,7 @@ function runQuiz(items, opts) {
       });
     }
     const p = pct(score, prepared.length);
+    store.data.active = null;
     store.data.sessions.push({ t: Date.now(), c: c ? c.id : "alle", n: prepared.length, ok: score, exam: !practice });
     store.save();
     const wrongOnes = prepared.map((it, k) => ({ it, k })).filter(({ it, k }) => !isRight(it.q, answers[k]));
@@ -2095,6 +2577,7 @@ function viewExamSetup(id) {
   app.innerHTML = `${kicker("05", c ? (c.short || c.title) : "Probeprüfung")}
     ${c ? courseTabs(c, "pruefung") : `<h1 class="title" style="margin-top:var(--space-3)">Probeprüfung.</h1>`}
     <p class="lede" style="margin-top:var(--space-3)">Auf Zeit, ohne Feedback zwischendurch. Am Ende siehst du Prozent, Notenschätzung und jeden Fehler mit Erklärung.</p>
+    ${resumePanel()}
     <div class="setup">
       <div class="field"><label for="cSel">Fach</label>
         <select id="cSel"><option value="">Alle Fächer gemischt</option>${COURSES.map(x => `<option value="${x.id}"${c && c.id === x.id ? " selected" : ""}>${esc(x.title)}</option>`).join("")}</select></div>
@@ -2108,7 +2591,8 @@ function viewExamSetup(id) {
       <tr><th>ab</th><td>95 %</td><td>90 %</td><td>85 %</td><td>80 %</td><td>75 %</td><td>70 %</td><td>65 %</td><td>50 %</td></tr></table></div>
       <p class="caption">Übliche Prozent-Notenskala. Der echte Schlüssel deiner Prüfung kann abweichen.</p>
     </div>
-    ${history(c)}`;
+    ${examHistory(c)}`;
+  bindResume();
   $("#cSel").addEventListener("change", () => { location.hash = "#/pruefung" + ($("#cSel").value ? "/" + $("#cSel").value : ""); });
   $("#startExam").addEventListener("click", () => {
     const n = Math.max(1, +$("#nSel").value || 30);
@@ -2119,7 +2603,7 @@ function viewExamSetup(id) {
   });
 }
 
-function history(c) {
+function examHistory(c) {
   const list = store.data.sessions.filter(s => s.exam && (!c || s.c === c.id)).slice(-8).reverse();
   if (!list.length) return "";
   return `<section class="block"><p class="label">Letzte Probeprüfungen</p>
@@ -2265,4 +2749,12 @@ function viewSearch(_, params) {
   });
 })();
 
+function updateStorageNote() {
+  const el = $("#storageNote");
+  if (!el) return;
+  if (!store.ok) { el.innerHTML = '<span class="ember">Speichern nicht möglich</span> (privates Fenster oder gesperrte Website-Daten). Sichere deinen Fortschritt über „Fortschritt sichern“.'; return; }
+  const t = store.data.savedAt ? new Date(store.data.savedAt).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+  el.textContent = "Fortschritt wird automatisch in diesem Browser gespeichert (localStorage)" + (t ? " · zuletzt " + t + "." : ".");
+}
+updateStorageNote();
 render();
