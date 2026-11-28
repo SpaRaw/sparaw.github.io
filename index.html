@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lern Stucks</title>
+  <meta name="description" content="Lernplattform für die Prüfungen: Skripte, Karteikarten und Quiz an einem Ort.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { var t = localStorage.getItem("ls-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#/">Lern Stucks<span>.</span></a>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="nav">Menü</button>
+      <nav class="nav" id="nav" aria-label="Hauptnavigation">
+        <a href="#/" data-nav="home">Übersicht</a>
+        <a href="#/faecher" data-nav="faecher">Fächer</a>
+        <a href="#/karten" data-nav="karten">Karteikarten</a>
+        <a href="#/quiz" data-nav="quiz">Quiz</a>
+        <a href="#/pruefung" data-nav="pruefung">Probeprüfung</a>
+        <a href="#/plan" data-nav="plan">Lernplan</a>
+      </nav>
+      <div class="header-tools">
+        <input class="search-input" id="search" type="search" placeholder="Suchen …" aria-label="Inhalte durchsuchen">
+        <button class="icon-btn" id="themeToggle" title="Night / Paper umschalten">Paper</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1">
+    <noscript><p>Diese Lernseite braucht JavaScript.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="caption">Lern Stucks · Fortschritt wird nur in diesem Browser gespeichert.</p>
+      <p class="caption"><button class="icon-btn" id="exportBtn">Fortschritt sichern</button> <button class="icon-btn" id="importBtn">Laden</button> <input type="file" id="importFile" accept="application/json" hidden></p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
