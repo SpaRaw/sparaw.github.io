@@ -1393,7 +1393,7 @@ const ITAM = {
   id: "itam",
   title: "IT-Architekturmanagement",
   short: "ITAM",
-  intro: "Sechs Lektionen: Grundlagen und Begriffe, Anwendungsportfoliomanagement, Architektur-Governance, Modellierung, Frameworks (TOGAF), Referenzmodelle und Musterkataloge. Die Lernkontrollfragen sind Mehrfachauswahl mit a/b/c: Es können eine, zwei oder alle drei Antworten stimmen. Achte auf Signalwörter wie „immer“, „nur“, „ausschließlich“: sie machen eine Aussage fast immer falsch.",
+  intro: "Sechs Lektionen plus Probeklausur (45 Minuten, mit selbst erstellten Lösungen): Grundlagen und Begriffe, Anwendungsportfoliomanagement, Architektur-Governance, Modellierung, Frameworks (TOGAF), Referenzmodelle und Musterkataloge. Die Lernkontrollfragen sind Mehrfachauswahl mit a/b/c: Es können eine, zwei oder alle drei Antworten stimmen. Achte auf Signalwörter wie „immer“, „nur“, „ausschließlich“: sie machen eine Aussage fast immer falsch.",
   chapters: [
     {
       id: "begriffe",
@@ -1611,7 +1611,7 @@ const ITAM = {
 <tr><td>Interoperabilität</td><td>EIF, SAGA</td></tr>
 <tr><td>Ergänzend</td><td>EAMMF, ISO/IEC 42010</td></tr>
 </table>
-<div class="box box--trap"><p>„Es gibt weltweit nur 7 relevante Frameworks“: falsch. „Behörden-Frameworks gelten nur in diesem Kontext“: falsch. Richtig ist nur, dass man sie in Kategorien einteilen kann. (Lernkontrollfrage 5.3)</p></div>
+<div class="box box--trap"><p>„Es gibt weltweit nur 7 relevante Frameworks“: falsch. Richtig sind laut Musterlösung die beiden anderen Aussagen: Frameworks lassen sich in Kategorien einteilen, und Behörden-Frameworks sind Vorschriften für ihren speziellen Kontext. (Lernkontrollfrage 5.3: b und c)</p></div>
 <h3>TOGAF</h3>
 <ul>
 <li><strong>The Open Group Architecture Framework</strong>, seit <strong>1995</strong> von The Open Group, basiert auf <strong>TAFIM</strong> (US-Verteidigungsministerium), Version 9.2; Marktführer; enthält keine konkreten Vorlagen.</li>
@@ -1668,6 +1668,76 @@ const ITAM = {
 <tr><td><strong>I-Patterns</strong>: Information Models</td><td>Informationsmodelle, die die Daten für die Viewpoints beschreiben</td></tr>
 </table>
 <p>Die Mustertypen hängen voneinander ab: Concern → Methode → Viewpoint → Informationsmodell.</p>
+`
+    },
+    {
+      id: "probeklausur",
+      title: "Probeklausur (45 Min.): Lösungen",
+      html: `
+<p class="lede">Probeklausur IT-Architekturmanagement, 45 Minuten, 45 Punkte: fünf Multiple-Choice-Aufgaben mit je 3 Punkten und fünf offene Aufgaben mit zusammen 30 Punkten. Erst selbst schriftlich beantworten, dann vergleichen.</p>
+<div class="box"><p><strong>Selbst erstellte Lösungen.</strong> Die Probeklausur kam ohne Musterlösung. Alle Antworten hier sind aus Skript und Vorlesungsfolien abgeleitet und keine offizielle Musterlösung des Prüfers.</p></div>
+<p>Die fünf Multiple-Choice-Aufgaben stehen auch im Quiz (Kapitel „Probeklausur“). Bei allen ist genau <strong>eine</strong> Antwort richtig.</p>
+
+<h3>Aufgabe 1 · TOGAF: Ebene nach der Datenarchitektur (3 P.)</h3>
+<p><strong>Anwendungsarchitektur.</strong> TOGAF ordnet die Ebenen so: Geschäftsarchitektur → Datenarchitektur → Anwendungsarchitektur → Technologie-/Infrastrukturarchitektur. Daten- und Anwendungsarchitektur bilden zusammen die Informationssystemarchitektur (ADM-Phase C). „Informationsarchitektur“ ist keine eigene TOGAF-Ebene.</p>
+
+<h3>Aufgabe 2 · Projektbegleitung: Korrekturen und Verbesserungsvorschläge (3 P.)</h3>
+<p><strong>Architektur-Jour-fixe.</strong> Der Jour fixe läuft regelmäßig und projektbegleitend. Dort werden neue Risiken und mögliche Korrekturen und Verbesserungsvorschläge identifiziert. Der Kick-off liegt am Projektstart (Kooperation, kritische Punkte, Richtlinien), die Retrospektive am Ende (Lessons Learned).</p>
+
+<h3>Aufgabe 3 · IT-Komitee und IT-Strategie (3 P.)</h3>
+<p><strong>entscheidet.</strong> Das IT-Komitee beschließt die IT-Strategie und die IT-Investitionsplanung. Vorschläge zur IT-Strategie kommen vom IT-Architekturboard und von der Architekturgruppe.</p>
+
+<h3>Aufgabe 4 · Welche Prozesse werden durch welche Anwendungen unterstützt? (3 P.)</h3>
+<p><strong>Prozessunterstützungskarte.</strong> Sie zeigt Prozesse mal Organisationseinheiten, in den Zellen stehen die unterstützenden Anwendungen. Die Clusterkarte gruppiert Anwendungen nach logischen Einheiten, die Informationsflussgrafik zeigt Schnittstellen, die Standardkonformitätsübersicht die Einhaltung von Standards.</p>
+
+<h3>Aufgabe 5 · TOGAF TRM: Operating System Services (3 P.)</h3>
+<p><strong>Application Platform.</strong> Die Anwendungsplattform bündelt die anwendungsübergreifenden Dienste, die konkrete Anwendungen brauchen, darunter Operating System Services, Data Management, Network Services und Security Services. Das Application Platform Interface ist nur die Schnittstelle dazu.</p>
+
+<h3>Aufgabe 6 · Bewertung von Anwendungen mit der Portfolioanalyse (4 P.)</h3>
+<ul>
+<li><strong>Grundlage</strong> ist das im Anwendungshandbuch dokumentierte <strong>IST-Portfolio</strong>.</li>
+<li>Jede Anwendung wird nach <strong>Kriterien</strong> bewertet, etwa Beitrag zu den Geschäftszielen (fachlicher Nutzen), technischer Zustand, Kosten und Risiko.</li>
+<li><strong>Techniken</strong>: Portfolio nach <strong>Ward/Griffiths/Peppard</strong> (aktueller gegen künftigen Beitrag → High Potential, strategisch, Kernprozesse, Unterstützungsprozesse, jeweils mit Handlungsempfehlung), BCG-Matrix (Question Mark, Star, Cash Cow, Poor Dog), Portfolioansichten mit frei gewählten Achsen, Metriken und Dashboards mit Grenzwerten, Abgleich mit Capabilities.</li>
+<li><strong>Ergebnis</strong>: Handlungsempfehlungen je Anwendung (ausbauen, halten, ablösen, auslagern). Die Analyse liefert Informationen für die <strong>Bebauungsplanung</strong> und ist Grundlage für <strong>Investitionsentscheidungen</strong>.</li>
+</ul>
+
+<h3>Aufgabe 7 · Drei wichtige Rollen und Gremien mit je einer Aufgabe (6 P.)</h3>
+<table>
+<tr><th>Rolle / Gremium</th><th>Aufgabe (eine reicht)</th></tr>
+<tr><td><strong>IT-Komitee</strong></td><td>beschließt die IT-Strategie und die IT-Investitionsplanung (fachliche und wirtschaftliche Steuerung)</td></tr>
+<tr><td><strong>IT-Architekturboard</strong></td><td>entscheidet über Änderungen der IT-Unternehmensarchitektur und Standards, überwacht die Umsetzung der IT-Strategie (technische Steuerung)</td></tr>
+<tr><td><strong>Architekturgruppe</strong> mit Chefarchitekt</td><td>erarbeitet Richtlinien und Vorschläge und begleitet Projekte (Kick-off, Jour fixe, Retrospektive)</td></tr>
+</table>
+<p class="caption">Alternativ zählt auch der <strong>IT-Vorstand/CIO</strong>: verantwortet die IT-Unternehmensarchitektur und vertritt die IT im Gesamtvorstand.</p>
+
+<h3>Aufgabe 8 · Kategorien der Aktivitäten und Prozesse im EAM mit je einem Beispiel (8 P.)</h3>
+<table>
+<tr><th>Kategorie</th><th>Beispiel</th></tr>
+<tr><td><strong>Organisation und Richtlinien</strong></td><td>IT-Governance, Standardisierung (z. B. Technologiestandards festlegen)</td></tr>
+<tr><td><strong>Planung</strong></td><td>IT-Strategie, Capabilities, Anwendungsportfoliomanagement</td></tr>
+<tr><td><strong>Umsetzung</strong></td><td>Architektur-Governance (Projektbegleitung), Service-Governance</td></tr>
+<tr><td><strong>Unterstützung</strong></td><td>Modellierung, Audit (intern oder extern)</td></tr>
+</table>
+<p class="caption">Vier Kategorien × 2 Punkte: Kategorie nennen und ein passendes Beispiel.</p>
+
+<h3>Aufgabe 9 · Hauptelemente der Dokumentation von TOGAF (6 P.)</h3>
+<p>TOGAF (Version 9.2) besteht aus <strong>sieben Teilen</strong>:</p>
+<ol>
+<li><strong>Introduction</strong>: Einführung, Begriffe, Konzepte</li>
+<li><strong>Architecture Development Method (ADM)</strong>: Kern, Phasen Preliminary und A bis H mit Requirements Management in der Mitte</li>
+<li><strong>ADM Guidelines and Techniques</strong>: Richtlinien und Techniken zur Anwendung des ADM</li>
+<li><strong>Architecture Content Framework</strong>: Artefakte, Deliverables, Building Blocks</li>
+<li><strong>Enterprise Continuum and Tools</strong>: Ablage und Klassifikation von Architekturergebnissen</li>
+<li><strong>TOGAF Reference Models</strong>: TRM und III-RM</li>
+<li><strong>Architecture Capability Framework</strong>: Organisation, Rollen und Prozesse, um Architekturarbeit im Unternehmen zu betreiben</li>
+</ol>
+
+<h3>Aufgabe 10 · Drei zentrale Begriffe (6 P.)</h3>
+<ul>
+<li><strong>IT-Architekturmanagement</strong> (Enterprise Architecture Management, EAM): eine Managementfunktion, die die IT-Unternehmensarchitektur gestaltet, dokumentiert, analysiert, plant und durchsetzt. Ziel ist, die IT möglichst passgenau am Geschäftsmodell und an der Geschäftsstrategie auszurichten (Business-IT-Alignment).</li>
+<li><strong>IT-Infrastruktur</strong>: die technische Basis, auf der Anwendungen laufen: Hardware, Rechenzentren, Netze, Betriebssysteme, Datenbanken, Middleware und Basisdienste. Sie wird oft als gemeinsame Plattform für viele Anwendungen bereitgestellt.</li>
+<li><strong>IT-Management</strong>: alle Aufgaben zur Planung, Steuerung und Kontrolle der IT eines Unternehmens, zum Beispiel IT-Strategie, IT-Governance, Sourcing, Budget und Controlling, Betrieb sowie Compliance, Sicherheit und Risikomanagement. IT-Architekturmanagement ist ein Teil davon.</li>
+</ul>
 `
     }
   ],
@@ -1730,7 +1800,12 @@ const ITAM = {
     { ch: "referenz", q: "Was ist das III-RM?", a: "Integrated Information Infrastructure Reference Model von TOGAF: Informationsflüsse und Integration." },
     { ch: "referenz", q: "Die vier Mustertypen des EAM Pattern Catalog?", a: "C-Patterns (Concerns), M-Patterns (Methoden), V-Patterns (Viewpoints), I-Patterns (Informationsmodelle)." },
     { ch: "referenz", q: "Was sind Management Concerns?", a: "Ziele, Probleme oder Herausforderungen beim Management der Unternehmensarchitektur." },
-    { ch: "referenz", q: "Wozu dienen Viewpoints?", a: "Darstellungsformen; unterstützen Vorgehensweisen und die Kommunikation mit Stakeholdern." }
+    { ch: "referenz", q: "Wozu dienen Viewpoints?", a: "Darstellungsformen; unterstützen Vorgehensweisen und die Kommunikation mit Stakeholdern." },
+    { ch: "probeklausur", q: "Probeklausur: Wie bewertet man Anwendungen mit der Portfolioanalyse? (4 P.)", a: "Basis: IST-Portfolio aus dem Anwendungshandbuch. Bewertung nach Kriterien (fachlicher Nutzen, technischer Zustand, Kosten, Risiko) mit Techniken wie Ward/Griffiths/Peppard, BCG-Matrix, Portfolioansichten, Metriken/Dashboards. Ergebnis: Handlungsempfehlungen, Input für Bebauungsplanung und Investitionsentscheidungen." },
+    { ch: "probeklausur", q: "Probeklausur: Die 3 wichtigsten Rollen/Gremien der Architektur-Governance mit je einer Aufgabe? (6 P.)", a: "IT-Komitee: beschließt IT-Strategie und Investitionsplanung. IT-Architekturboard: entscheidet Architekturänderungen und Standards, überwacht die Strategieumsetzung. Architekturgruppe/Chefarchitekt: erarbeitet Richtlinien, begleitet Projekte." },
+    { ch: "probeklausur", q: "Probeklausur: Kategorien der Aktivitäten im EAM mit je einem Beispiel? (8 P.)", a: "Organisation & Richtlinien (Standardisierung), Planung (IT-Strategie, Portfoliomanagement), Umsetzung (Architektur-Governance/Projektbegleitung), Unterstützung (Modellierung, Audit)." },
+    { ch: "probeklausur", q: "Probeklausur: Hauptelemente der TOGAF-Dokumentation? (6 P.)", a: "Introduction, ADM, ADM Guidelines & Techniques, Architecture Content Framework, Enterprise Continuum & Tools, Reference Models (TRM, III-RM), Architecture Capability Framework." },
+    { ch: "probeklausur", q: "Probeklausur: IT-Architekturmanagement, IT-Infrastruktur, IT-Management? (6 P.)", a: "EAM: Managementfunktion, die die Unternehmensarchitektur gestaltet, dokumentiert, analysiert, plant, durchsetzt (Business-IT-Alignment). Infrastruktur: technische Basis (Hardware, Netze, Betriebssysteme, Middleware, Rechenzentren). IT-Management: Planung, Steuerung, Kontrolle der gesamten IT (Strategie, Governance, Sourcing, Budget, Betrieb, Compliance)." }
   ],
   quiz: [
     { ch: "begriffe", q: "LKF 1.1 · Der Begriff IT-Architektur …", o: ["wird verwendet, um Aktivitäten zu kennzeichnen, in denen entschieden wird, wie ein System strukturiert und aufgebaut ist.", "wird verwendet, um die Menge von Ergebnissen zu beschreiben, für die ein IT-Architekt verantwortlich ist.", "wird verwendet, um das Berufsfeld von IT-Architekten zu bezeichnen."], a: [0, 1, 2], fixed: true, e: "Alle drei Verwendungen sind richtig." },
@@ -1786,7 +1861,12 @@ const ITAM = {
     { ch: "togaf", q: "Zu welcher Framework-Kategorie gehört DoDAF?", o: ["Management", "Militär", "Fertigung", "Interoperabilität"], a: 1, e: "Department of Defense Architecture Framework; NAF ebenfalls Militär." },
     { ch: "togaf", q: "Was beantworten Vorgehensmodelle in Frameworks?", o: ["WAS wird betrachtet?", "WIE wird Architekturmanagement betrieben?", "WER entscheidet?", "WANN wird migriert?"], a: 1, e: "Strukturierungshilfen beantworten das WAS." },
     { ch: "referenz", q: "Welches Element des TOGAF TRM umfasst anwendungsübergreifende Dienste?", o: ["Application Software", "Application Platform", "Communications Infrastructure", "Business Applications"], a: 1, e: "Die Anwendungsplattform liefert Dienste für konkrete Anwendungen." },
-    { ch: "referenz", q: "Was beschreiben I-Patterns im EAM Pattern Catalog?", o: ["Ziele und Probleme", "Methoden", "Darstellungsformen", "Informationsmodelle"], a: 3, e: "C = Concerns, M = Methoden, V = Viewpoints, I = Informationsmodelle." }
+    { ch: "referenz", q: "Was beschreiben I-Patterns im EAM Pattern Catalog?", o: ["Ziele und Probleme", "Methoden", "Darstellungsformen", "Informationsmodelle"], a: 3, e: "C = Concerns, M = Methoden, V = Viewpoints, I = Informationsmodelle." },
+    { ch: "probeklausur", q: "Probeklausur · Welche Architekturebene wird in TOGAF nach der Datenarchitektur definiert?", o: ["Infrastrukturarchitektur", "Geschäftsarchitektur", "Anwendungsarchitektur", "Informationsarchitektur"], a: 2, e: "Reihenfolge: Geschäft → Daten → Anwendungen → Technologie/Infrastruktur. Daten und Anwendungen bilden zusammen die Informationssystemarchitektur (Phase C). (Selbst erstellte Lösung, keine offizielle Musterlösung.)" },
+    { ch: "probeklausur", q: "Probeklausur · In welcher Aktivität der Architektur-Governance während der Projektbegleitung findet das Identifizieren möglicher Korrekturen und Verbesserungsvorschläge statt?", o: ["Architektur-Jour-fixe", "Architektur-Kick-off und Jour fixe", "Architektur-Kick-off", "Architektur-Retrospektive"], a: 0, e: "Der Jour fixe läuft regelmäßig begleitend: neue Risiken, Korrekturen und Verbesserungsvorschläge. Kick-off = Projektstart, Retrospektive = Lessons Learned am Ende. (Selbst erstellte Lösung, keine offizielle Musterlösung.)" },
+    { ch: "probeklausur", q: "Probeklausur · Welche Vorschlags- und Entscheidungsrechte hat das IT-Komitee bzgl. der IT-Strategie?", o: ["keine", "schlägt vor", "entscheidet und schlägt vor", "entscheidet"], a: 3, e: "Das IT-Komitee beschließt die IT-Strategie. Vorschläge kommen vom Architekturboard und der Architekturgruppe. (Selbst erstellte Lösung, keine offizielle Musterlösung.)" },
+    { ch: "probeklausur", q: "Probeklausur · Welches Modell eignet sich zur Veranschaulichung, welche Geschäftsprozesse durch welche Anwendungen unterstützt werden?", o: ["Clusterkarte", "Standardkonformitätsübersicht", "Prozessunterstützungskarte", "Informationsflussgrafik"], a: 2, e: "Prozesse × Organisationseinheiten, in den Zellen die unterstützenden Anwendungen. (Selbst erstellte Lösung, keine offizielle Musterlösung.)" },
+    { ch: "probeklausur", q: "Probeklausur · Welches Element des TOGAF TRM enthält Operating System Services?", o: ["Application Platform", "Software Application", "Application Platform Interface", "Communications Infrastructure"], a: 0, e: "Die Application Platform bündelt anwendungsübergreifende Dienste wie Operating System, Data Management, Network und Security Services. (Selbst erstellte Lösung, keine offizielle Musterlösung.)" }
   ]
 };
 
@@ -2062,7 +2142,7 @@ function viewHome() {
         <ol>
           <li><strong>Skript lesen</strong> und jedes Kapitel als gelesen markieren. Die Kästen „Prüfungsrelevant“ zuerst.</li>
           <li><strong>Karteikarten</strong> jeden Tag: Fällige Karten wandern bei „Gewusst“ ein Fach weiter (1 → 2 → 4 → 7 Tage).</li>
-          <li><strong>Quiz</strong> nach jedem Kapitel. Falsche Antworten landen bei den Fehlern, bis du sie zweimal richtig hast.</li>
+          <li><strong>Quiz</strong> nach jedem Kapitel. Falsche Antworten landen bei den Fehlern, bis du sie richtig beantwortest.</li>
           <li><strong>Probeprüfung</strong> am Vortag, auf Zeit, ohne Hilfe. Ziel: 95 % und mehr.</li>
         </ol>
       </div>
@@ -2370,9 +2450,10 @@ function recordAnswer(co, i, ok) {
   const r = store.data.quiz[k] || { n: 0, ok: 0 };
   r.n++; if (ok) r.ok++; r.last = ok;
   store.data.quiz[k] = r;
-  // Fehlerliste: raus erst nach zwei richtigen Antworten in Folge
-  if (!ok) store.data.wrong[k] = 2;
-  else if (store.data.wrong[k]) { store.data.wrong[k]--; if (store.data.wrong[k] <= 0) delete store.data.wrong[k]; }
+  // Fehlerliste: falsch → rein, richtig → sofort raus.
+  // Vorher brauchte es zwei richtige Antworten; dadurch blieben richtig beantwortete Fragen als Fehler stehen.
+  if (!ok) store.data.wrong[k] = 1;
+  else delete store.data.wrong[k];
   store.save();
 }
 
@@ -2383,11 +2464,17 @@ function shuffledOptions(q) {
 }
 
 function isMulti(q) { return Array.isArray(q.a); }
+// Antwort-Indizes vereinheitlichen: Zahlen, ohne Duplikate, numerisch sortiert.
+// So zählt eine richtige Auswahl auch dann, wenn sie als Text ("2") oder als einzelne Zahl
+// statt als Liste vorliegt (z. B. aus einem gespeicherten oder importierten Fortschritt).
+function normAns(x) {
+  const arr = Array.isArray(x) ? x : [x];
+  return Array.from(new Set(arr.map(Number).filter(n => Number.isInteger(n)))).sort((m, n) => m - n);
+}
 function isRight(q, ans) {
   if (ans === null || ans === undefined) return false;
-  if (!isMulti(q)) return ans === q.a;
-  const a = q.a.slice().sort().join(","), b = ans.slice().sort().join(",");
-  return a === b;
+  const a = normAns(q.a), b = normAns(ans);
+  return a.length === b.length && a.every((v, i) => v === b[i]);
 }
 function answerText(q, ans) {
   if (ans === null || ans === undefined) return "";
