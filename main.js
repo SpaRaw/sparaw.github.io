@@ -1276,7 +1276,7 @@ Hybrid ist sinnvoll, wenn agile Entwicklung mit festen Budgetgrenzen, Release-Ga
     { ch: "controlling", q: "Formeln CPI und SPI?", a: "CPI = EV / AC, SPI = EV / PV." },
     { ch: "controlling", q: "Formel EAC?", a: "EAC = BAC / CPI." },
     { ch: "controlling", q: "CPI = 1,1. Gut oder schlecht?", a: "Gut: pro ausgegebenem Euro wurden 1,10 € Wert erarbeitet." },
-    { ch: "controlling", q: "BAC 600k, PV 300k, EV 270k, AC 330k: CV, SV, CPI, SPI, EAC?", a: "CV −60k, SV −30k, CPI 0,82, SPI 0,90, EAC ≈ 733.333 €." },
+    { ch: "controlling", q: "Earned Value rechnen (Zufallszahlen): CV, SV, CPI, SPI, EAC", a: "Bei jedem Ziehen neue Zahlen.", gen: evGenCard },
     { ch: "controlling", q: "Metrik vs. KPI?", a: "Metrik: jede Messgröße. KPI: zielrelevante Metrik mit Zielwert." },
     { ch: "controlling", q: "Was ist Management by Exception?", a: "Projektleitung handelt innerhalb vereinbarter Toleranzen selbst und eskaliert erst bei Überschreitung." },
     { ch: "controlling", q: "Was steht in einem Statusbericht?", a: "Ampeln (Termine, Kosten, Scope, Qualität, Risiken), Fortschritt, Abweichungen, Maßnahmen, Entscheidungsbedarf." },
@@ -1336,14 +1336,14 @@ Hybrid ist sinnvoll, wenn agile Entwicklung mit festen Budgetgrenzen, Release-Ga
     { ch: "agil", q: "Welche Aussagen zu Scrum sind richtig?", o: ["Scrum arbeitet mit Sprints.", "Sprint Review und Retrospektive haben denselben Zweck.", "Das Product Backlog ist ein Scrum-Artefakt.", "Der Scrum Master unterstützt die Wirksamkeit von Scrum.", "Das Daily Scrum ist primär ein Statusmeeting für das Management.", "Ein Increment soll nutzbar sein und der Definition of Done entsprechen."], a: [0, 2, 3, 5], fixed: true, e: "Review = Produkt und Feedback, Retro = Zusammenarbeit. Das Daily gehört den Developers. (Testklausur 10)" },
     { ch: "kanban", q: "Welche Aussagen zu Kanban und Flow sind richtig?", o: ["WIP-Limits begrenzen parallele Arbeit.", "Pull koppelt die Aufnahme neuer Arbeit an verfügbare Kapazität.", "Lead Time und Cycle Time sind Flow-Kennzahlen.", "Kanban schreibt zwingend zweiwöchige Iterationen vor.", "Visualisierung des Workflows ist zentral.", "Mehr gleichzeitig begonnene Arbeit verbessert grundsätzlich den Flow."], a: [0, 1, 2, 4], fixed: true, e: "Kanban hat keine festen Iterationen. Hoher WIP verschlechtert den Flow. (Testklausur 11)" },
     { ch: "kanban", q: "Welche Aussagen zu hybriden Ansätzen, Tools und Zertifizierungen sind richtig?", o: ["Ein hybrider Ansatz kann klassische Governance und agile Umsetzung kombinieren.", "Disciplined Agile unterstützt eine kontextabhängige Wahl des Way of Working.", "Jira und Azure DevOps können operative Nachverfolgung unterstützen.", "PRINCE2 ist ausschließlich ein Softwareentwicklungsframework.", "IPMA/GPM nutzt kompetenzorientierte Zertifizierungslevel.", "SAFe adressiert die Skalierung agiler Arbeitsweisen."], a: [0, 1, 2, 4, 5], fixed: true, e: "PRINCE2 ist allgemeines Projektmanagement. (Testklausur 12)" },
-    { ch: "controlling", q: "BAC = 600.000 €, PV = 300.000 €, EV = 270.000 €, AC = 330.000 €. Wie hoch ist der CPI?", o: ["0,82", "0,90", "1,10", "1,22"], a: 0, e: "CPI = EV / AC = 270 / 330 = 0,82. 0,90 ist der SPI. (Testklausur 14)" },
-    { ch: "controlling", q: "Gleiche Werte (BAC 600k, PV 300k, EV 270k, AC 330k). Wie hoch ist der SPI?", o: ["0,82", "0,90", "1,11", "0,45"], a: 1, e: "SPI = EV / PV = 270 / 300 = 0,90." },
-    { ch: "controlling", q: "Gleiche Werte. Wie hoch ist die Kostenabweichung CV?", o: ["−30.000 €", "+60.000 €", "−60.000 €", "−330.000 €"], a: 2, e: "CV = EV − AC = 270.000 − 330.000 = −60.000 €." },
-    { ch: "controlling", q: "Gleiche Werte. Wie hoch ist die Terminabweichung SV?", o: ["−30.000 €", "+30.000 €", "−60.000 €", "−90.000 €"], a: 0, e: "SV = EV − PV = 270.000 − 300.000 = −30.000 €." },
-    { ch: "controlling", q: "Gleiche Werte. Wie hoch ist der EAC (BAC / CPI)?", o: ["ca. 540.000 €", "ca. 660.000 €", "ca. 733.333 €", "ca. 900.000 €"], a: 2, e: "600.000 / (270.000 / 330.000) ≈ 733.333 €." },
-    { ch: "controlling", q: "PV = 500.000 €, EV = 400.000 €, AC = 450.000 €. Welche Aussage stimmt?", o: ["SV = −100.000 €, CPI ≈ 0,89", "SV = −50.000 €, CPI = 0,80", "CV = −100.000 €, SPI = 0,89", "SV = +100.000 €, CPI = 1,13"], a: 0, e: "SV = 400 − 500 = −100k, CV = 400 − 450 = −50k, SPI = 0,80, CPI = 400/450 ≈ 0,89." },
-    { ch: "controlling", q: "BAC = 1 Mio. €, CPI = 0,8. Wie hoch ist der EAC?", o: ["800.000 €", "1,0 Mio. €", "1,25 Mio. €", "1,8 Mio. €"], a: 2, e: "1.000.000 / 0,8 = 1.250.000 €." },
-    { ch: "controlling", q: "Ein Projekt hat CPI = 1,05 und SPI = 0,85. Was bedeutet das?", o: ["Zu teuer und zu spät", "Günstiger als geplant, aber hinter dem Zeitplan", "Zu teuer, aber vor dem Zeitplan", "Alles im Plan"], a: 1, e: "CPI &gt; 1 kosteneffizient, SPI &lt; 1 hinter Plan." },
+    { ch: "controlling", q: "Earned Value: CPI berechnen (Zufallszahlen)", gen: evGenCPI },
+    { ch: "controlling", q: "Earned Value: SPI berechnen (Zufallszahlen)", gen: evGenSPI },
+    { ch: "controlling", q: "Earned Value: CV berechnen (Zufallszahlen)", gen: evGenCV },
+    { ch: "controlling", q: "Earned Value: SV berechnen (Zufallszahlen)", gen: evGenSV },
+    { ch: "controlling", q: "Earned Value: EAC berechnen (Zufallszahlen)", gen: evGenEAC },
+    { ch: "controlling", q: "Earned Value: SV und CPI (Zufallszahlen)", gen: evGenCombo },
+    { ch: "controlling", q: "Earned Value: EAC aus BAC und CPI (Zufallszahlen)", gen: evGenEACSimple },
+    { ch: "controlling", q: "Earned Value: Projektlage deuten (Zufallszahlen)", gen: evGenInterp },
     { ch: "controlling", q: "Was ist ein KPI im Unterschied zu einer Metrik?", o: ["Jede beliebige Messgröße", "Eine zielrelevante Metrik mit Zielwert", "Ein Statusbericht", "Eine Toleranzgrenze"], a: 1, e: "Jede KPI ist eine Metrik, aber nicht jede Metrik ist eine KPI." },
     { ch: "planung", q: "O = 4, M = 6, P = 14 Tage. Welche PERT-Schätzung ergibt sich?", o: ["6 Tage", "7 Tage", "8 Tage", "8,7 Tage"], a: 1, e: "(4 + 4·6 + 14) / 6 = 42 / 6 = 7." },
     { ch: "planung", q: "Welche Aussage über Meilensteine ist richtig?", o: ["Sie haben immer eine Dauer von einer Woche", "Sie haben keine Dauer und markieren Ereignisse oder Entscheidungen", "Sie ersetzen Arbeitspakete", "Sie gibt es nur in Scrum"], a: 1, e: "Ein Meilenstein ist ein Zeitpunkt." },
@@ -1381,7 +1381,8 @@ Hybrid ist sinnvoll, wenn agile Entwicklung mit festen Budgetgrenzen, Release-Ga
     { ch: "fuehrung", q: "Wer ist für die Pflege der Datenqualität im Alltag zuständig?", o: ["Data Owner", "Data Steward", "Scrum Master", "Sponsor"], a: 1, e: "Der Data Owner ist fachlich verantwortlich." },
     { ch: "fuehrung", q: "Was ist ein Pre-Mortem?", o: ["Analyse nach dem Scheitern", "Vorab annehmen, das Projekt sei gescheitert, und Gründe sammeln", "Ein Abschlussbericht", "Ein Risikotransfer"], a: 1, e: "Hilft gegen Optimismus." },
     { ch: "faelle", q: "ERP-Fall: Der Dienstleister bietet Hilfe für 80.000 € an. Die Reserve beträgt 80.000 €. Was ist die beste Empfehlung?", o: ["Sofort freigeben", "Nur nach Prüfung von Termin- und Ausfallnutzen freigeben und gegen Terminverschiebung abwägen", "Grundsätzlich ablehnen", "Aus dem Testbudget nehmen"], a: 1, e: "Sonst ist die gesamte Reserve ohne Prüfung verbraucht." },
-    { ch: "faelle", q: "Workforce-Management-Fall: Der Go-live wurde ohne Abstimmung mit dem Betriebsrat angekündigt. Welche Einordnung des Betriebsrats ist richtig?", o: ["Beobachten", "Informieren", "Hoher Einfluss, hohes Interesse: eng einbinden", "Nicht relevant"], a: 2, e: "Bei Zeiterfassung hat der Betriebsrat Mitbestimmungsrechte." }
+    { ch: "faelle", q: "Workforce-Management-Fall: Der Go-live wurde ohne Abstimmung mit dem Betriebsrat angekündigt. Welche Einordnung des Betriebsrats ist richtig?", o: ["Beobachten", "Informieren", "Hoher Einfluss, hohes Interesse: eng einbinden", "Nicht relevant"], a: 2, e: "Bei Zeiterfassung hat der Betriebsrat Mitbestimmungsrechte." },
+    { ch: "controlling", q: "Earned Value: EV aus Fertigstellungsgrad (Zufallszahlen)", gen: evGenPercent },
   ]
 };
 
@@ -1874,6 +1875,192 @@ const COURSES = [BRS, ITPM, ITAM];
 /* @@INHALT-ENDE@@ */
 
 /* =====================================================================
+   ZUFALLSAUFGABEN · Earned Value
+   Quiz-Einträge und Karten mit gen(rng) statt festen Werten: Die Zahlen werden bei
+   jedem Durchgang neu erzeugt, die richtige Antwort wird daraus berechnet.
+   rng ist ein Zufallsgenerator mit Startwert, damit eine unterbrochene Runde mit
+   denselben Zahlen fortgesetzt wird.
+   ===================================================================== */
+
+function evRandInt(r, a, b) { return a + Math.floor(r() * (b - a + 1)); }
+function evRound(n, step) { return Math.round(n / step) * step; }
+function evEur(n) {
+  const v = Math.round(n);
+  return (v < 0 ? "−" : "") + Math.abs(v).toLocaleString("de-DE") + " €";
+}
+function evVar(n) { return (Math.round(n) > 0 ? "+" : "") + evEur(n); } // Abweichung mit Vorzeichen
+function evNum(x, d) { return (x < 0 ? "−" : "") + Math.abs(x).toFixed(d === undefined ? 2 : d).replace(".", ","); }
+function evIdx(x) { return evNum(Math.round(x * 100) / 100, 2); }
+function evPlain(n) { return Math.round(n).toLocaleString("de-DE"); }
+
+// Plausibles Projekt: BAC 120.000–2 Mio. €, Plan-Fortschritt 30–80 %,
+// Leistung 70–115 % des Plans, Kosten 80–125 % des Erarbeiteten.
+function evScenario(r) {
+  for (let t = 0; t < 200; t++) {
+    const BAC = evRandInt(r, 12, 200) * 10000;
+    const planPct = evRandInt(r, 6, 16) * 5;
+    const PV = evRound(BAC * planPct / 100, 1000);
+    const EV = evRound(PV * (0.7 + r() * 0.45), 1000);
+    const AC = evRound(EV * (0.8 + r() * 0.45), 1000);
+    const cpi = EV / AC, spi = EV / PV;
+    if (EV <= 0 || EV >= BAC || EV === PV || AC === EV || AC === PV) continue;
+    if (Math.abs(cpi - 1) < 0.02 || Math.abs(spi - 1) < 0.02 || Math.abs(cpi - spi) < 0.02) continue;
+    return { BAC, PV, EV, AC, cpi, spi, cv: EV - AC, sv: EV - PV, eac: BAC * AC / EV };
+  }
+  return { BAC: 600000, PV: 300000, EV: 270000, AC: 330000, cpi: 270 / 330, spi: 0.9, cv: -60000, sv: -30000, eac: 600000 * 330 / 270 };
+}
+function evGiven(s) {
+  return `BAC = ${evEur(s.BAC)}, PV = ${evEur(s.PV)}, EV = ${evEur(s.EV)}, AC = ${evEur(s.AC)}`;
+}
+function evCostText(cpi) { return cpi < 1 ? "zu teuer (CPI unter 1)" : "günstiger als geplant (CPI über 1)"; }
+function evTimeText(spi) { return spi < 1 ? "hinter dem Plan (SPI unter 1)" : "vor dem Plan (SPI über 1)"; }
+function evInterp(s) { return `Das Projekt ist ${evCostText(s.cpi)} und ${evTimeText(s.spi)}.`; }
+
+// Richtige Antwort an Position 0, dann die ersten drei verschiedenen Ablenker.
+// Die Engine mischt die Reihenfolge ohnehin.
+function evOptions(correct, wrongs) {
+  const o = [correct];
+  wrongs.forEach(w => { if (o.length < 4 && !o.includes(w)) o.push(w); });
+  return o;
+}
+
+function evGenCPI(r) {
+  const s = evScenario(r);
+  return {
+    q: `Projektstand am Stichtag: ${evGiven(s)}. Wie hoch ist der CPI?`,
+    o: evOptions(evIdx(s.cpi), [evIdx(s.spi), evIdx(s.AC / s.EV), evIdx(s.PV / s.EV), evIdx(s.AC / s.PV), evIdx(s.cpi + 0.1), evIdx(s.cpi - 0.1), evIdx(s.cpi + 0.2)]),
+    a: 0,
+    e: `CPI = EV / AC = ${evPlain(s.EV)} / ${evPlain(s.AC)} = <strong>${evIdx(s.cpi)}</strong>. ${s.cpi < 1 ? "Unter 1: pro Euro Kosten wurde weniger als ein Euro Wert erarbeitet." : "Über 1: pro Euro Kosten wurde mehr als ein Euro Wert erarbeitet."} ${evIdx(s.spi)} wäre der SPI (EV / PV).`
+  };
+}
+function evGenSPI(r) {
+  const s = evScenario(r);
+  return {
+    q: `Projektstand am Stichtag: ${evGiven(s)}. Wie hoch ist der SPI?`,
+    o: evOptions(evIdx(s.spi), [evIdx(s.cpi), evIdx(s.PV / s.EV), evIdx(s.AC / s.EV), evIdx(s.PV / s.AC), evIdx(s.spi + 0.1), evIdx(s.spi - 0.1), evIdx(s.spi + 0.2)]),
+    a: 0,
+    e: `SPI = EV / PV = ${evPlain(s.EV)} / ${evPlain(s.PV)} = <strong>${evIdx(s.spi)}</strong>. Das Projekt ist ${evTimeText(s.spi)}. ${evIdx(s.cpi)} wäre der CPI (EV / AC).`
+  };
+}
+function evGenCV(r) {
+  const s = evScenario(r);
+  return {
+    q: `Projektstand am Stichtag: ${evGiven(s)}. Wie hoch ist die Kostenabweichung CV?`,
+    o: evOptions(evVar(s.cv), [evVar(-s.cv), evVar(s.sv), evVar(-s.sv), evVar(s.PV - s.AC), evVar(s.cv - 10000), evVar(s.cv + 10000)]),
+    a: 0,
+    e: `CV = EV − AC = ${evPlain(s.EV)} − ${evPlain(s.AC)} = <strong>${evVar(s.cv)}</strong>. ${s.cv < 0 ? "Negativ: teurer als geplant." : "Positiv: günstiger als geplant."} ${evVar(s.sv)} wäre die SV (EV − PV).`
+  };
+}
+function evGenSV(r) {
+  const s = evScenario(r);
+  return {
+    q: `Projektstand am Stichtag: ${evGiven(s)}. Wie hoch ist die Terminabweichung SV?`,
+    o: evOptions(evVar(s.sv), [evVar(-s.sv), evVar(s.cv), evVar(-s.cv), evVar(s.PV - s.AC), evVar(s.sv - 10000), evVar(s.sv + 10000)]),
+    a: 0,
+    e: `SV = EV − PV = ${evPlain(s.EV)} − ${evPlain(s.PV)} = <strong>${evVar(s.sv)}</strong>. ${s.sv < 0 ? "Negativ: hinter dem Plan." : "Positiv: vor dem Plan."} ${evVar(s.cv)} wäre die CV (EV − AC).`
+  };
+}
+function evGenEAC(r) {
+  const s = evScenario(r);
+  const ca = x => (Math.abs(x - Math.round(x)) > 1e-6 ? "ca. " : "") + evEur(x);
+  const rounded = s.BAC / (Math.round(s.cpi * 100) / 100);
+  return {
+    q: `Projektstand am Stichtag: ${evGiven(s)}. Wie hoch ist der EAC (BAC / CPI)?`,
+    o: evOptions(ca(s.eac), [ca(s.BAC * s.cpi), ca(s.BAC / s.spi), ca(s.BAC * s.spi), ca(s.BAC * s.PV / s.AC), ca(s.eac * 1.1), ca(s.eac * 0.9)]),
+    a: 0,
+    e: `EAC = BAC / CPI = ${evPlain(s.BAC)} / (${evPlain(s.EV)} / ${evPlain(s.AC)}) = ${evPlain(s.BAC)} / ${evNum(s.cpi, 4)}… ≈ <strong>${evEur(s.eac)}</strong>. ${s.eac > s.BAC ? "Bei gleicher Effizienz wird das Budget um ca. " + evEur(s.eac - s.BAC) + " überschritten." : "Bei gleicher Effizienz bleibt das Projekt ca. " + evEur(s.BAC - s.eac) + " unter Budget."}${Math.abs(rounded - s.eac) >= 1 ? ` Mit dem gerundeten CPI ${evIdx(s.cpi)} kommst du auf ca. ${evEur(rounded)}; kleine Rundungsabweichungen werden in der Klausur akzeptiert.` : ""}`
+  };
+}
+function evGenCombo(r) {
+  const s = evScenario(r);
+  return {
+    q: `PV = ${evEur(s.PV)}, EV = ${evEur(s.EV)}, AC = ${evEur(s.AC)}. Welche Aussage stimmt?`,
+    o: evOptions(`SV = ${evVar(s.sv)}, CPI ≈ ${evIdx(s.cpi)}`, [
+      `SV = ${evVar(s.cv)}, CPI ≈ ${evIdx(s.spi)}`,
+      `CV = ${evVar(s.sv)}, SPI ≈ ${evIdx(s.cpi)}`,
+      `SV = ${evVar(-s.sv)}, CPI ≈ ${evIdx(s.AC / s.EV)}`,
+      `CV = ${evVar(-s.cv)}, SPI ≈ ${evIdx(s.PV / s.EV)}`,
+      `SV = ${evVar(s.sv)}, CPI ≈ ${evIdx(s.cpi + 0.1)}`
+    ]),
+    a: 0,
+    e: `SV = ${evPlain(s.EV)} − ${evPlain(s.PV)} = ${evVar(s.sv)}, CV = ${evPlain(s.EV)} − ${evPlain(s.AC)} = ${evVar(s.cv)}, SPI = ${evIdx(s.spi)}, CPI = ${evIdx(s.cpi)}.`
+  };
+}
+function evGenEACSimple(r) {
+  const BAC = evRandInt(r, 4, 60) * 50000;
+  let cpi;
+  do { cpi = evRandInt(r, 14, 25) * 0.05; } while (Math.abs(cpi - 1) < 0.01);
+  cpi = Math.round(cpi * 100) / 100;
+  const ca = x => (Math.abs(x - Math.round(x)) > 1e-6 ? "ca. " : "") + evEur(x);
+  const eac = BAC / cpi;
+  return {
+    q: `BAC = ${evEur(BAC)}, CPI = ${evIdx(cpi)}. Wie hoch ist der EAC?`,
+    o: evOptions(ca(eac), [ca(BAC * cpi), ca(BAC * (2 - cpi)), ca(BAC)]),
+    a: 0,
+    e: `EAC = BAC / CPI = ${evPlain(BAC)} / ${evIdx(cpi)} ≈ <strong>${evEur(eac)}</strong>. ${cpi < 1 ? "CPI unter 1: die Prognose liegt über dem Budget." : "CPI über 1: die Prognose liegt unter dem Budget."} Nicht multiplizieren: BAC · CPI wäre ${evEur(BAC * cpi)}.`
+  };
+}
+function evGenInterp(r) {
+  const s = evScenario(r);
+  const opts = ["Zu teuer und hinter dem Plan", "Günstiger als geplant, aber hinter dem Plan", "Zu teuer, aber vor dem Plan", "Günstiger als geplant und vor dem Plan"];
+  const k = (s.cpi < 1 ? 0 : 1) + (s.spi < 1 ? 0 : 2);
+  return {
+    q: `PV = ${evEur(s.PV)}, EV = ${evEur(s.EV)}, AC = ${evEur(s.AC)}. Wie steht das Projekt?`,
+    o: [opts[k]].concat(opts.filter((_, j) => j !== k)),
+    a: 0,
+    e: `CPI = ${evPlain(s.EV)} / ${evPlain(s.AC)} = ${evIdx(s.cpi)}, SPI = ${evPlain(s.EV)} / ${evPlain(s.PV)} = ${evIdx(s.spi)}. ${evInterp(s)}`
+  };
+}
+function evGenPercent(r) {
+  let BAC, p, d, AC, EV, PV;
+  do {
+    BAC = evRandInt(r, 12, 200) * 10000;
+    p = evRandInt(r, 6, 16) * 5;
+    d = evRandInt(r, -4, 3) * 5;
+    EV = BAC * (p + d) / 100;
+    PV = BAC * p / 100;
+    AC = evRound(EV * (0.8 + r() * 0.45), 1000);
+  } while (d === 0 || AC === EV || AC === PV || p + d <= 0);
+  const act = p + d, cpi = EV / AC;
+  const o = evOptions(`EV = ${evEur(EV)}, CPI ≈ ${evIdx(cpi)}`, [
+    `EV = ${evEur(PV)}, CPI ≈ ${evIdx(PV / AC)}`,
+    `EV = ${evEur(EV)}, CPI ≈ ${evIdx(AC / EV)}`,
+    `EV = ${evEur(PV)}, CPI ≈ ${evIdx(EV / PV)}`,
+    `EV = ${evEur(AC)}, CPI ≈ ${evIdx(AC / PV)}`,
+    `EV = ${evEur(EV)}, CPI ≈ ${evIdx(cpi + 0.1)}`
+  ]);
+  return {
+    q: `Gesamtbudget BAC = ${evEur(BAC)}. Laut Plan sollten zum Stichtag ${p} % der Arbeit erledigt sein, tatsächlich sind es ${act} %. Bisher sind Kosten von ${evEur(AC)} angefallen. Wie hoch sind EV und CPI?`,
+    o, a: 0,
+    e: `EV = BAC · tatsächlicher Fertigstellungsgrad = ${evPlain(BAC)} · ${act} % = <strong>${evEur(EV)}</strong> (PV wäre ${p} % = ${evEur(PV)}). CPI = EV / AC = ${evPlain(EV)} / ${evPlain(AC)} = <strong>${evIdx(cpi)}</strong>, das Projekt ist ${evCostText(cpi)}.`
+  };
+}
+function evGenCard(r) {
+  const s = evScenario(r);
+  return {
+    q: `Rechne: ${evGiven(s)}. CV, SV, CPI, SPI, EAC?`,
+    a: `CV = ${evPlain(s.EV)} − ${evPlain(s.AC)} = ${evVar(s.cv)}<br>SV = ${evPlain(s.EV)} − ${evPlain(s.PV)} = ${evVar(s.sv)}<br>CPI = ${evPlain(s.EV)} / ${evPlain(s.AC)} = ${evIdx(s.cpi)}<br>SPI = ${evPlain(s.EV)} / ${evPlain(s.PV)} = ${evIdx(s.spi)}<br>EAC = ${evPlain(s.BAC)} / ${evNum(s.cpi, 4)}… ≈ ${evEur(s.eac)}<br>${evInterp(s)}`
+  };
+}
+
+/* Zufallsgenerator mit Startwert (mulberry32) */
+function seededRng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function newSeed() { return Math.floor(Math.random() * 2147483647); }
+// Eintrag mit gen(): konkrete Frage/Karte für einen Startwert erzeugen
+function instantiate(raw, seed) {
+  if (!raw.gen) return raw;
+  return Object.assign({ ch: raw.ch }, raw.gen(seededRng(seed)));
+}
+
+/* =====================================================================
    SPEICHER
    ===================================================================== */
 
@@ -2153,7 +2340,7 @@ function viewHome() {
 function activeRound() {
   const a = store.data.active;
   if (!a || !a.items || !a.items.length) return null;
-  const items = a.items.map(x => ({ co: course(x.c), i: x.i, order: x.o })).filter(x => x.co && x.co.quiz[x.i]);
+  const items = a.items.map(x => ({ co: course(x.c), i: x.i, order: x.o, seed: x.s })).filter(x => x.co && x.co.quiz[x.i]);
   if (items.length !== a.items.length) { store.data.active = null; store.save(); return null; }
   return { a, items };
 }
@@ -2288,7 +2475,7 @@ function viewCards(id) {
   (c ? [c] : COURSES).forEach(co => co.cards.forEach((card, i) => {
     if (chFilter && card.ch !== chFilter) return;
     const st = cardState(co.id, i);
-    if (mode === "alle" || isDue(st)) pool.push({ co, card, i, st });
+    if (mode === "alle" || isDue(st)) pool.push({ co, card: instantiate(card, newSeed()), i, st });
   }));
   // neue und schwache Karten zuerst, sonst gemischt
   const deck = shuffle(pool).sort((a, b) => a.st.box - b.st.box);
@@ -2492,7 +2679,14 @@ function runQuiz(items, opts) {
   let answered = null;   // Index (Einfachwahl) oder Array (Mehrfachwahl), gesetzt nach „Prüfen“ bzw. Wahl
   let picked = [];       // Auswahl bei Mehrfachwahl vor dem Prüfen
   let answers = [];
-  const prepared = items.map(it => Object.assign({}, it, { q: it.q || it.co.quiz[it.i], order: it.order || shuffledOptions(it.q || it.co.quiz[it.i]) }));
+  // Einträge mit gen() bekommen einen Startwert; er wird mitgespeichert, damit dieselben Zahlen wiederkommen
+  const prepared = items.map(it => {
+    const raw = it.co.quiz[it.i];
+    const seed = raw.gen ? (it.seed === undefined || it.seed === null ? newSeed() : it.seed) : undefined;
+    const q = instantiate(raw, seed);
+    const order = it.order && it.order.length === q.o.length ? it.order : shuffledOptions(q);
+    return Object.assign({}, it, { q, seed, order });
+  });
   let started = Date.now();
   if (resume) {
     pos = resume.pos || 0; score = resume.score || 0; answers = resume.answers || [];
@@ -2504,7 +2698,7 @@ function runQuiz(items, opts) {
   function persist() {
     store.data.active = {
       practice: !!practice, timeLimit: timeLimit || 0, c: c ? c.id : null,
-      items: prepared.map(p => ({ c: p.co.id, i: p.i, o: p.order })),
+      items: prepared.map(p => ({ c: p.co.id, i: p.i, o: p.order, s: p.seed })),
       pos, score, answers, answered, picked, started
     };
     store.save();
